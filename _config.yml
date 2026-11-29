@@ -1,12 +1,25 @@
 # Site settings used by the shared layout (_layouts/default.html)
 title: Matthew Sims
 header_title: My Brain's Additional Storage
-tagline: I thoroughly disavow all ideas contained within.
+header_tagline: I thoroughly disavow all ideas contained within.
 description: Portfolio of Matthew Sims, data analyst working with R, Python and SQL.
 
 # GitHub Pages address: https://simsy330.github.io/amaze-amaze-amaze/
 url: https://simsy330.github.io
 baseurl: /amaze-amaze-amaze
+
+# Used by jekyll-seo-tag for search results and link previews
+author: Matthew Sims
+social:
+  name: Matthew Sims
+  links:
+    - https://github.com/Simsy330
+    - https://linkedin.com/in/matthewsims330
+    - https://twitter.com/1Simsy1
+
+plugins:
+  - jekyll-seo-tag   # <title>, description, link-preview and search-engine tags
+  - jekyll-sitemap   # sitemap.xml and robots.txt for search engines
 
 # Menu links, in order
 nav:
@@ -17,11 +30,24 @@ nav:
   - title: Projects
     url: /project.html
 
+# Projects: one Markdown file per project in _projects/, each gets its own page
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name.html
+
 defaults:
   - scope:
       path: ""
     values:
       layout: default
+      image: /photo.jpg
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+      nav_section: /project.html
 
 exclude:
   - README.md

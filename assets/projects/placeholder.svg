@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#2c3e50"/>
+  <g fill="none" stroke="#3498db" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <polyline points="120,250 210,190 290,215 380,140 470,165 520,110"/>
+  </g>
+  <g fill="#3498db" opacity="0.35">
+    <rect x="120" y="270" width="40" height="30" rx="4"/>
+    <rect x="180" y="255" width="40" height="45" rx="4"/>
+    <rect x="240" y="262" width="40" height="38" rx="4"/>
+    <rect x="300" y="240" width="40" height="60" rx="4"/>
+    <rect x="360" y="250" width="40" height="50" rx="4"/>
+    <rect x="420" y="232" width="40" height="68" rx="4"/>
+    <rect x="480" y="245" width="40" height="55" rx="4"/>
+  </g>
+  <text x="320" y="70" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+        font-size="22" fill="#ecf0f1" opacity="0.8">Screenshot coming soon</text>
+</svg>

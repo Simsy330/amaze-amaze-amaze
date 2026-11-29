@@ -2,35 +2,29 @@
    THEME & GLOBAL STYLES
    ======================================== */
 
+/* Colours are written as light-dark(LIGHT, DARK). The page follows the
+   device setting, unless the visitor picks one with the toggle button,
+   which sets data-theme on <html>. */
 :root {
   color-scheme: light dark;
 
-  --primary-color: #2c3e50;
-  --primary-dark: #34495e;
+  --primary-color: light-dark(#2c3e50, #17212b);
+  --primary-dark: light-dark(#34495e, #1f2d3a);
   --primary-light: #3498db;
   --primary-lighter: #2980b9;
-  --page-bg: #fafafa;
-  --surface: #ffffff;
-  --text-primary: #2c3e50;
-  --text-secondary: #34495e;
-  --border-color: #e0e0e0;
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
-  --shadow-md: 0 2px 8px rgba(0,0,0,0.1);
+  --page-bg: light-dark(#fafafa, #0f161d);
+  --surface: light-dark(#ffffff, #1a2430);
+  --surface-muted: light-dark(#f3f5f7, #222e3b);
+  --text-primary: light-dark(#2c3e50, #e6edf3);
+  --text-secondary: light-dark(#34495e, #b8c4cf);
+  --border-color: light-dark(#e0e0e0, #2c3a48);
+  --shadow-sm: 0 2px 8px light-dark(rgba(0,0,0,0.08), rgba(0,0,0,0.4));
+  --shadow-md: 0 2px 8px light-dark(rgba(0,0,0,0.1), rgba(0,0,0,0.5));
+  --icon-ring: light-dark(transparent, rgba(255,255,255,0.25));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --primary-color: #17212b;
-    --primary-dark: #1f2d3a;
-    --page-bg: #0f161d;
-    --surface: #1a2430;
-    --text-primary: #e6edf3;
-    --text-secondary: #b8c4cf;
-    --border-color: #2c3a48;
-    --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
-    --shadow-md: 0 2px 8px rgba(0,0,0,0.5);
-  }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
 
 * {
   margin: 0;
@@ -308,15 +302,8 @@ footer {
 
 .social-links a[href*="mailto"]   { background: #EA4335; }
 .social-links a[href*="linkedin"] { background: #0A66C2; }
-.social-links a[href*="github"]   { background: #333333; }
-.social-links a[href*="twitter"]  { background: #000000; }
-
-@media (prefers-color-scheme: dark) {
-  .social-links a[href*="github"],
-  .social-links a[href*="twitter"] {
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.25);
-  }
-}
+.social-links a[href*="github"]   { background: #333333; box-shadow: 0 0 0 1px var(--icon-ring); }
+.social-links a[href*="twitter"]  { background: #000000; box-shadow: 0 0 0 1px var(--icon-ring); }
 
 .social-links a:hover {
   transform: translateY(-4px);
@@ -324,25 +311,180 @@ footer {
 }
 
 /* ========================================
-   PROJECT PAGE STYLES
+   LIGHT/DARK TOGGLE
    ======================================== */
 
-.dashboard-section {
-  margin-top: 30px;
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
 }
 
-.dashboard-section h3 {
+.theme-toggle:hover {
+  color: var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Show the moon in light mode (click for dark) and the sun in dark mode */
+.theme-toggle .icon-sun { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun  { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* ========================================
+   PROJECT LIST (CARDS)
+   ======================================== */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  flex: 1;
+}
+
+.project-card h3 {
+  font-size: 20px;
+}
+
+.project-card h3 a {
   color: var(--text-primary);
-  margin-top: 20px;
-  margin-bottom: 10px;
+  text-decoration: none;
+}
+
+.project-card h3 a:hover {
+  color: var(--primary-light);
+}
+
+.project-card .cta {
+  margin-top: auto;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.tag-list li {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: light-dark(#e3f0fa, #1d3a52);
+  color: light-dark(#1f6aa5, #9fd0f5);
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+/* ========================================
+   PROJECT DETAIL PAGE
+   ======================================== */
+
+.breadcrumb {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0 24px;
+}
+
+.project-body h3 {
+  color: var(--text-primary);
+  margin: 28px 0 8px;
+}
+
+.project-body ul {
+  margin: 8px 0 0 20px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.dashboard-launch {
+  position: relative;
+  margin-top: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dashboard-launch img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.dashboard-launch .btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: var(--shadow-md);
 }
 
 .dashboard-embed {
+  display: block;
   width: 100%;
   height: 80vh;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  box-shadow: var(--shadow-sm);
+  border: 0;
   background: white;
 }
 
@@ -362,14 +504,8 @@ footer {
     margin: 0 auto;
   }
 
-  nav {
-    flex-direction: column;
-    gap: 10px;
-  }
-
   nav > div {
-    width: 100%;
-    gap: 10px;
+    gap: 14px;
   }
 
   header h1 {
@@ -382,5 +518,9 @@ footer {
 
   .card h2 {
     font-size: 22px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
   }
 }
