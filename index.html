@@ -1,28 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home | Matthew Sims</title>
-  <meta name="description" content="Portfolio of Matthew Sims, data analyst working with R, Python and SQL.">
-  <link rel="stylesheet" href="theme.css">
-</head>
-<body>
-
-<header>
-  <h1>My Brain's Additional Storage</h1>
-  <p>I thoroughly disavow all ideas contained within.</p>
-</header>
-
-<nav>
-  <div>
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="about.html">About</a>
-    <a href="project.html">Projects</a>
-  </div>
-</nav>
-
-<main class="container">
+---
+title: Home
+og_title: Data Analyst
+description: Portfolio of Matthew Sims, data analyst working with R, Python and SQL.
+---
   <div class="card">
     <h2>Welcome</h2>
     <p>I'm a data analyst who builds automated analytical workflows, reliable reporting and interactive dashboards,
@@ -33,15 +13,7 @@
       <li>Builder of Shiny dashboards and reproducible data pipelines</li>
     </ul>
     <p class="cta">
-      <a href="project.html" class="btn btn-secondary">See my projects</a>
-      <a href="about.html" class="btn btn-outline">More about me</a>
+      <a href="{{ '/project.html' | relative_url }}" class="btn btn-secondary">See my projects</a>
+      <a href="{{ '/about.html' | relative_url }}" class="btn btn-outline">More about me</a>
     </p>
   </div>
-</main>
-
-<footer>
-  <p>Last updated November 2026</p>
-</footer>
-
-</body>
-</html>

@@ -1,21 +1,32 @@
 # amaze-amaze-amaze
 
-Personal portfolio website: a small static site in plain HTML and CSS, with no build step or dependencies.
+Personal portfolio website, built with Jekyll and published with GitHub Pages at
+https://simsy330.github.io/amaze-amaze-amaze/
 
-## Pages
+## How it's organised
 
-- `index.html`: home page with a short introduction
-- `about.html`: background, experience and contact links
-- `project.html`: embedded live Shiny dashboards (hosted on shinyapps.io)
+- `_layouts/default.html`: the shared page frame (head tags, header, menu, footer). Change these once here.
+- `_config.yml`: site title, header text, tagline, menu links and the site address.
+- `index.html`, `about.html`, `project.html`, `404.html`: page content only. The block between the `---` lines at the top sets each page's title and description.
+- `theme.css`: all styling, including dark mode.
+- `favicon.svg`, `photo.jpg`: site icon and profile photo.
 
-All pages share `theme.css`. `photo.jpg` is the profile photo on the About page.
+## Workflow
 
-## Running locally
+Work on the `dev` branch, then merge into `main`. GitHub Pages rebuilds the live site from `main`.
 
-Open `index.html` in a browser, or serve the folder:
+## Previewing locally
+
+Needs Ruby (with DevKit) and Bundler. The first time:
 
 ```
-python -m http.server 8000
+bundle install
 ```
 
-then visit http://localhost:8000.
+Then:
+
+```
+bundle exec jekyll serve --port 8765
+```
+
+and visit http://localhost:8765/amaze-amaze-amaze/. Pages rebuild automatically when you save.

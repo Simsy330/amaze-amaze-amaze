@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "site",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8765"],
+      "runtimeExecutable": "C:\\Ruby33-x64\\bin\\jekyll.bat",
+      "runtimeArgs": ["serve", "--port", "8765"],
       "port": 8765
     }
   ]

@@ -1,0 +1,31 @@
+# Site settings used by the shared layout (_layouts/default.html)
+title: Matthew Sims
+header_title: My Brain's Additional Storage
+tagline: I thoroughly disavow all ideas contained within.
+description: Portfolio of Matthew Sims, data analyst working with R, Python and SQL.
+
+# GitHub Pages address: https://simsy330.github.io/amaze-amaze-amaze/
+url: https://simsy330.github.io
+baseurl: /amaze-amaze-amaze
+
+# Menu links, in order
+nav:
+  - title: Home
+    url: /
+  - title: About
+    url: /about.html
+  - title: Projects
+    url: /project.html
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - amaze-amaze-amaze.Rproj
+  - vendor
