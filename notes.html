@@ -1,0 +1,27 @@
+---
+title: Notes
+description: Notes and short write-ups by Matthew Sims on data analysis, R, Python and SQL.
+noindex_without_posts: true
+---
+{%- comment -%}
+  Until the first note is published in _posts/, this page is left out of the menu
+  (`needs_posts` in _config.yml) and asks search engines not to list it
+  (`noindex_without_posts` above). Both switch on automatically with the first note.
+{%- endcomment -%}
+  <div class="card">
+    <h2>Notes</h2>
+    {%- if site.posts.size > 0 %}
+    <p>Short write-ups on data analysis, tools and things I've learned. <a href="{{ '/feed.xml' | relative_url }}">Follow by RSS</a>.</p>
+    <ul class="post-list">
+      {%- for post in site.posts %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {%- if post.excerpt %}<p>{{ post.excerpt | strip_html | truncatewords: 30 }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p>Nothing here yet. Check back soon.</p>
+    {%- endif %}
+  </div>

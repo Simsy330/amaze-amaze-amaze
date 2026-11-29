@@ -21,6 +21,17 @@ layout: default
       {%- endif %}
     </div>
 
+    {%- if page.stats %}
+    <dl class="stat-strip">
+      {%- for stat in page.stats %}
+      <div class="stat">
+        <dt>{{ stat.label }}</dt>
+        <dd>{{ stat.value }}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+    {%- endif %}
+
     <div class="project-body">
       {{ content }}
     </div>

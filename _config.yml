@@ -8,7 +8,8 @@ description: Portfolio of Matthew Sims, data analyst working with R, Python and 
 url: https://simsy330.github.io
 baseurl: /amaze-amaze-amaze
 
-# Used by jekyll-seo-tag for search results and link previews
+# Used by jekyll-seo-tag for search results and link previews.
+# Preview images come from assets/share/ (see scripts/make_share_images.py).
 author: Matthew Sims
 social:
   name: Matthew Sims
@@ -20,8 +21,9 @@ social:
 plugins:
   - jekyll-seo-tag   # <title>, description, link-preview and search-engine tags
   - jekyll-sitemap   # sitemap.xml and robots.txt for search engines
+  - jekyll-feed      # feed.xml (RSS/Atom) for notes
 
-# Menu links, in order
+# Menu links, in order. `needs_posts` links only appear once a note is published.
 nav:
   - title: Home
     url: /
@@ -29,6 +31,9 @@ nav:
     url: /about.html
   - title: Projects
     url: /project.html
+  - title: Notes
+    url: /notes.html
+    needs_posts: true
 
 # Projects: one Markdown file per project in _projects/, each gets its own page
 collections:
@@ -36,18 +41,29 @@ collections:
     output: true
     permalink: /projects/:name.html
 
+# Notes: one Markdown file per post in _posts/, named YYYY-MM-DD-title.md
+# (their web address is set under `defaults` below)
+feed:
+  path: feed.xml
+
 defaults:
   - scope:
       path: ""
     values:
       layout: default
-      image: /photo.jpg
   - scope:
       path: ""
       type: projects
     values:
       layout: project
       nav_section: /project.html
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      nav_section: /notes.html
+      permalink: /notes/:year/:title.html
 
 exclude:
   - README.md
