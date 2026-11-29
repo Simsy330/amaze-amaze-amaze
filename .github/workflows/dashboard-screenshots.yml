@@ -1,0 +1,47 @@
+# Refreshes the dashboard screenshots in assets/projects/ and proposes them in a
+# pull request into dev, so you can check them before they go anywhere.
+# Run it from the repo's Actions tab: "Dashboard screenshots" > "Run workflow".
+name: Dashboard screenshots
+
+on:
+  workflow_dispatch:
+  # To refresh automatically every Monday at 06:00 UTC, uncomment:
+  # schedule:
+  #   - cron: "0 6 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Take screenshots
+        run: python scripts/screenshot_dashboards.py
+
+      - name: Open a pull request with any changed screenshots
+        uses: peter-evans/create-pull-request@v7
+        with:
+          base: dev
+          branch: dashboard-screenshots
+          commit-message: Refresh dashboard screenshots
+          title: Refresh dashboard screenshots
+          body: |
+            Automatic screenshots of the live dashboards, taken by `scripts/screenshot_dashboards.py`.
+            Check that they show what you're happy to have on the site before merging.
+          add-paths: assets/projects/*.png
+          delete-branch: true

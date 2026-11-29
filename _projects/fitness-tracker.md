@@ -7,22 +7,33 @@ description: "Fitness Tracker: an interactive Shiny dashboard by Matthew Sims."
 tools: [R, Shiny]          # TODO: add or change
 live_url: https://simsy330.shinyapps.io/health_tracker/
 code_url:                  # TODO: link to the GitHub repo, or leave blank to hide the button
-screenshot:                # TODO: e.g. /assets/projects/fitness-tracker.png (16:9 works best)
+screenshot:                # Optional: set to override the automatic screenshot (assets/projects/fitness-tracker.png)
+# Optional headline numbers, shown as a strip at the top of the project page.
+# Remove the # from these lines and fill them in:
+# stats:
+#   - value: "12"
+#     label: Data sources
+#   - value: "300k"
+#     label: Records processed
+#   - value: "2 min"
+#     label: Refresh time
 ---
 
-### Overview
+### The problem
 
-[Add two or three sentences: what the dashboard does and who it's for.]
+[What question or need led to this? Who was it for, and what were they doing before?]
 
-### Data
+### Approach
 
-[Where the data comes from, how big it is, and how it's cleaned or validated.]
-
-### What I built
+[How you tackled it: the data, how it's cleaned or validated, and the main design decisions.]
 
 - [Key feature or view]
 - [Key feature or view]
 - [Anything technically interesting: automation, modelling, performance]
+
+### Result
+
+[What changed because of it: time saved, decisions made, what people use it for.]
 
 ### What I learned
 

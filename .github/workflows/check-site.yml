@@ -1,10 +1,10 @@
-# Builds the site and checks for broken links and images on every pull request
-# into main, so problems are caught before they go live.
+# On every pull request into main or dev (including Dependabot's): builds the site, checks for broken links and
+# images, and scores pages with Lighthouse, so problems are caught before they go live.
 name: Check site
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 jobs:
@@ -26,5 +26,29 @@ jobs:
           gem install html-proofer --no-document
           htmlproofer ./_site \
             --swap-urls "^/amaze-amaze-amaze:" \
-            --ignore-urls "/simsy330\.github\.io/,/linkedin\.com/,/twitter\.com/,/x\.com/" \
+            --ignore-urls "/^https:\/\/simsy330\.github\.io/,/linkedin\.com/,/twitter\.com/,/x\.com/" \
             --ignore-status-codes "429,999"
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      # Lighthouse serves the built files from the root of a local server, so
+      # build without the /amaze-amaze-amaze prefix for this check only.
+      - name: Build with Jekyll for Lighthouse
+        run: bundle exec jekyll build --baseurl "" --destination _site_lighthouse
+
+      # Accessibility below 90 fails the check; performance, best practices and
+      # SEO below target show as warnings. Full reports are linked in the job log.
+      - name: Run Lighthouse
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true

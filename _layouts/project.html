@@ -1,7 +1,8 @@
 ---
 layout: default
 ---
-{%- assign screenshot = page.screenshot | default: '/assets/projects/placeholder.svg' -%}
+{%- include project-image.html project=page -%}
+{%- assign screenshot = project_image -%}
   <article class="card">
     <p class="breadcrumb"><a href="{{ '/project.html' | relative_url }}">&larr; All projects</a></p>
     <h2>{{ page.title }}</h2>
@@ -20,12 +21,24 @@ layout: default
       {%- endif %}
     </div>
 
+    {%- if page.stats %}
+    <dl class="stat-strip">
+      {%- for stat in page.stats %}
+      <div class="stat">
+        <dt>{{ stat.label }}</dt>
+        <dd>{{ stat.value }}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+    {%- endif %}
+
     <div class="project-body">
       {{ content }}
     </div>
 
     {%- if page.live_url %}
-    <h3>Try it</h3>
+    <h3 class="screen-only">Try it</h3>
+    <p class="print-only">Live dashboard: {{ page.live_url }}</p>
     <div class="dashboard-launch" id="dashboard">
       <img src="{{ screenshot | relative_url }}" alt="Screenshot of the {{ page.title }} dashboard" loading="lazy">
       <button type="button" class="btn btn-secondary" id="loadDashboard">Load live dashboard here</button>

@@ -1,0 +1,21 @@
+# Dependabot opens small pull requests into dev when the site's Ruby gems or
+# GitHub Actions have updates. The site checks run on them before you merge.
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: monthly
+    groups:
+      gems:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
