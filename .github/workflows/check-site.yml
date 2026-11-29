@@ -1,0 +1,30 @@
+# Builds the site and checks for broken links and images on every pull request
+# into main, so problems are caught before they go live.
+name: Check site
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build with Jekyll
+        run: bundle exec jekyll build
+
+      - name: Check links and images
+        run: |
+          gem install html-proofer --no-document
+          htmlproofer ./_site \
+            --swap-urls "^/amaze-amaze-amaze:" \
+            --ignore-urls "/simsy330\.github\.io/,/linkedin\.com/,/twitter\.com/,/x\.com/" \
+            --ignore-status-codes "429,999"

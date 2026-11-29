@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{%- assign screenshot = page.screenshot | default: '/assets/projects/placeholder.svg' -%}
+  <article class="card">
+    <p class="breadcrumb"><a href="{{ '/project.html' | relative_url }}">&larr; All projects</a></p>
+    <h2>{{ page.title }}</h2>
+
+    <div class="project-meta">
+      {%- if page.tools %}
+      <ul class="tag-list" aria-label="Tools used">
+        {%- for tool in page.tools %}<li>{{ tool }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+      {%- if page.live_url %}
+      <a href="{{ page.live_url }}" class="btn btn-secondary btn-small" target="_blank" rel="noopener noreferrer">Open live dashboard</a>
+      {%- endif %}
+      {%- if page.code_url %}
+      <a href="{{ page.code_url }}" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer">View code</a>
+      {%- endif %}
+    </div>
+
+    <div class="project-body">
+      {{ content }}
+    </div>
+
+    {%- if page.live_url %}
+    <h3>Try it</h3>
+    <div class="dashboard-launch" id="dashboard">
+      <img src="{{ screenshot | relative_url }}" alt="Screenshot of the {{ page.title }} dashboard" loading="lazy">
+      <button type="button" class="btn btn-secondary" id="loadDashboard">Load live dashboard here</button>
+    </div>
+    <p class="breadcrumb">Hosted on shinyapps.io, so it may take a few seconds to wake up.</p>
+
+    <script>
+      // Only load the Shiny app when asked: keeps the page fast and avoids waking the app needlessly
+      document.getElementById('loadDashboard').addEventListener('click', function () {
+        var frame = document.createElement('iframe');
+        frame.src = {{ page.live_url | jsonify }};
+        frame.title = {{ page.title | append: ' dashboard' | jsonify }};
+        frame.className = 'dashboard-embed';
+        var box = document.getElementById('dashboard');
+        box.replaceChildren(frame);
+        frame.focus();
+      });
+    </script>
+    {%- endif %}
+  </article>

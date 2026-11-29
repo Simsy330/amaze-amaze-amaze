@@ -8,7 +8,10 @@ https://simsy330.github.io/amaze-amaze-amaze/
 - `_layouts/default.html`: the shared page frame (head tags, header, menu, footer). Change these once here.
 - `_config.yml`: site title, header text, tagline, menu links and the site address.
 - `index.html`, `about.html`, `project.html`, `404.html`: page content only. The block between the `---` lines at the top sets each page's title and description.
-- `theme.css`: all styling, including dark mode.
+- `_projects/`: one Markdown file per project. Each becomes a card on the Projects page and its own page. To add a project, copy an existing file and edit the details at the top. Screenshots go in `assets/projects/`.
+- `_layouts/project.html`: the frame for individual project pages.
+- `theme.css`: all styling, including dark mode and the light/dark toggle.
+- `.github/workflows/check-site.yml`: builds the site and checks for broken links on every pull request into `main`.
 - `favicon.svg`, `photo.jpg`: site icon and profile photo.
 
 ## Workflow
