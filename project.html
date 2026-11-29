@@ -9,7 +9,8 @@ description: "Projects by Matthew Sims: interactive Shiny dashboards and data to
 
     <div class="project-grid">
       {%- for project in projects %}
-      {%- assign thumb = project.screenshot | default: '/assets/projects/placeholder.svg' %}
+      {%- include project-image.html project=project %}
+      {%- assign thumb = project_image %}
       <article class="project-card">
         <a href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true">
           <img class="project-thumb" src="{{ thumb | relative_url }}" alt="" loading="lazy">

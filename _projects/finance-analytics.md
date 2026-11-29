@@ -7,7 +7,7 @@ description: "Finance Analytics: an interactive Shiny dashboard by Matthew Sims.
 tools: [R, Shiny]          # TODO: add or change, e.g. [R, Shiny, dplyr, plotly]
 live_url: https://simsy330.shinyapps.io/finance_analytics/
 code_url:                  # TODO: link to the GitHub repo, or leave blank to hide the button
-screenshot:                # TODO: e.g. /assets/projects/finance-analytics.png (16:9 works best)
+screenshot:                # Optional: set to override the automatic screenshot (assets/projects/finance-analytics.png)
 ---
 
 ### Overview

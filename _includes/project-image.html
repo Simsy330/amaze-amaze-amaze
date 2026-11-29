@@ -1,0 +1,16 @@
+{%- comment -%}
+  Picks the image for a project and stores it in `project_image`:
+  1. `screenshot:` in the project's front matter, if set
+  2. assets/projects/<project-file-name>.png, if it exists
+     (made by scripts/screenshot_dashboards.py)
+  3. the "Screenshot coming soon" placeholder
+{%- endcomment -%}
+{%- assign auto_path = '/assets/projects/' | append: include.project.slug | append: '.png' -%}
+{%- assign auto_file = site.static_files | where: 'path', auto_path | first -%}
+{%- if include.project.screenshot -%}
+  {%- assign project_image = include.project.screenshot -%}
+{%- elsif auto_file -%}
+  {%- assign project_image = auto_path -%}
+{%- else -%}
+  {%- assign project_image = '/assets/projects/placeholder.svg' -%}
+{%- endif -%}

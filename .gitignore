@@ -10,3 +10,4 @@ _site/
 .sass-cache/
 .bundle/
 vendor/
+_site_lighthouse/

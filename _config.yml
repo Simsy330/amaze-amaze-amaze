@@ -55,3 +55,5 @@ exclude:
   - Gemfile.lock
   - amaze-amaze-amaze.Rproj
   - vendor
+  - scripts
+  - lighthouserc.json

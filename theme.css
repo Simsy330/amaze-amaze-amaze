@@ -524,3 +524,133 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* ========================================
+   PRINT
+   ======================================== */
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  .print-only {
+    display: block;
+    margin-top: 12pt;
+  }
+
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+  }
+
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+  }
+
+  /* Hide navigation and anything you can only click */
+  nav,
+  .skip-link,
+  .theme-toggle,
+  .social-links,
+  .cta,
+  .breadcrumb,
+  .dashboard-launch,
+  .dashboard-embed,
+  .project-meta .btn,
+  .project-card .cta,
+  .screen-only {
+    display: none !important;
+  }
+
+  header {
+    background: none;
+    color: black;
+    box-shadow: none;
+    padding: 0 0 12pt;
+    text-align: left;
+    border-bottom: 2pt solid black;
+  }
+
+  header h1 { font-size: 20pt; }
+
+  main,
+  .container,
+  .container-full {
+    padding: 0;
+    max-width: none;
+  }
+
+  .card,
+  .project-card {
+    background: none;
+    box-shadow: none;
+    border: none;
+    padding: 12pt 0;
+    break-inside: avoid;
+  }
+
+  .card h2 {
+    font-size: 16pt;
+    border-bottom: 1pt solid #999;
+  }
+
+  .card p,
+  .highlights,
+  .project-body ul {
+    color: black;
+  }
+
+  .project-grid {
+    display: block;
+  }
+
+  .project-thumb {
+    max-width: 60%;
+    border: 1pt solid #ccc;
+  }
+
+  .profile-image {
+    width: 120pt;
+    height: 120pt;
+    box-shadow: none;
+    border: 1pt solid #ccc;
+  }
+
+  .tag-list li {
+    background: none;
+    color: black;
+    border: 1pt solid #999;
+  }
+
+  a {
+    color: black;
+    text-decoration: underline;
+  }
+
+  /* Print the address after links to other sites, so they're usable on paper */
+  main a[href^="http"]:not(.btn)::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555;
+    word-break: break-all;
+  }
+
+  h2, h3 {
+    break-after: avoid;
+  }
+
+  footer {
+    background: none;
+    color: #555;
+    border-top: 1pt solid #999;
+    padding: 8pt 0 0;
+    text-align: left;
+  }
+}
