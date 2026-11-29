@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
+  <title>Home | Matthew Sims</title>
+  <meta name="description" content="Portfolio of Matthew Sims, data analyst working with R, Python and SQL.">
   <link rel="stylesheet" href="theme.css">
 </head>
 <body>
@@ -15,107 +16,32 @@
 
 <nav>
   <div>
-    <a href="index.html">Home</a>
+    <a href="index.html" aria-current="page">Home</a>
     <a href="about.html">About</a>
     <a href="project.html">Projects</a>
-    <a href="league.html">League Table</a>
-  </div>
-  <div>
-    <span class="user-info" id="userInfo">Welcome, <span id="username"></span> <a href="#" class="logout-btn" onclick="logout(event)">Logout</a></span>
-    <a href="#" class="login-btn-nav" id="loginBtn" onclick="openLoginModal(event)">Login</a>
   </div>
 </nav>
 
-<div id="loginModal" class="modal">
-  <div class="modal-content">
-    <span class="modal-close" onclick="closeLoginModal()">&times;</span>
-    <h2>Login</h2>
-    <div class="error-msg" id="errorMsg"></div>
-    <form class="modal-form" onsubmit="handleLogin(event)">
-      <input type="text" id="username-input" placeholder="Username" required>
-      <input type="password" id="password-input" placeholder="Password" required>
-      <button type="submit">Sign In</button>
-    </form>
-    <p style="text-align: center; font-size: 12px; color: #95a5a6; margin-top: 15px;">Demo: matthew / password123</p>
-  </div>
-</div>
-
-<div class="container">
+<main class="container">
   <div class="card">
-    <h2>Home</h2>
-    <p>Welcome to my website. This is the public section that everyone can see.</p>
+    <h2>Welcome</h2>
+    <p>I'm a data analyst who builds automated analytical workflows, reliable reporting and interactive dashboards,
+       mainly in R, Python and SQL.</p>
+    <ul class="highlights">
+      <li>Mathematics graduate, University of Warwick</li>
+      <li>Research Analyst modelling pay scenarios for 300,000+ higher education staff</li>
+      <li>Builder of Shiny dashboards and reproducible data pipelines</li>
+    </ul>
+    <p class="cta">
+      <a href="project.html" class="btn btn-secondary">See my projects</a>
+      <a href="about.html" class="btn btn-outline">More about me</a>
+    </p>
   </div>
-
-  <div class="card">
-    <h2>Football Match Simulator</h2>
-    <p>Predict the outcome of Premier League matches based on historical team performance.</p>
-    
-    <div class="simulator-section">
-      <div class="team-selector">
-        <label for="teamA">Home Team:</label>
-        <select id="teamA"></select>
-      </div>
-      
-      <div class="team-selector">
-        <label for="teamB">Away Team:</label>
-        <select id="teamB"></select>
-      </div>
-      
-      <button onclick="simulateFromAPI()" class="simulate-btn">Simulate Match</button>
-    </div>
-    
-    <div id="simulationResults" style="display: none;"></div>
-  </div>
-
-</div>
+</main>
 
 <footer>
-  <p>Valid as at 28/03/2026</p>
+  <p>Last updated November 2026</p>
 </footer>
-
-<script src="script.js"></script>
-<script src="api.js"></script>
-<script>
-  // Page-specific adaptations
-  function openLoginModal(event) {
-    event.preventDefault();
-    const modal = document.getElementById('loginModal');
-    if (modal) modal.classList.add('show');
-  }
-  
-  function closeLoginModal() {
-    const modal = document.getElementById('loginModal');
-    const errorMsg = document.getElementById('errorMsg');
-    if (modal) modal.classList.remove('show');
-    if (errorMsg) errorMsg.style.display = 'none';
-  }
-  
-  function handleLogin(event) {
-    event.preventDefault();
-    const username = document.getElementById('username-input').value;
-    const password = document.getElementById('password-input').value;
-    const errorMsg = document.getElementById('errorMsg');
-    
-    if (username === 'matthew' && password === 'password123') {
-      localStorage.setItem('loggedIn', 'true');
-      localStorage.setItem('username', username);
-      closeLoginModal();
-      location.reload();
-    } else {
-      if (errorMsg) {
-        errorMsg.textContent = 'Invalid username or password';
-        errorMsg.style.display = 'block';
-      }
-    }
-  }
-  
-  function logout(event) {
-    event.preventDefault();
-    localStorage.removeItem('loggedIn');
-    localStorage.removeItem('username');
-    location.reload();
-  }
-</script>
 
 </body>
 </html>

@@ -104,46 +104,6 @@ nav a:hover {
 }
 
 /* ========================================
-   LOGIN BUTTON IN NAVBAR
-   ======================================== */
-
-.login-btn-nav {
-  background: var(--primary-light);
-  color: white !important;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.login-btn-nav:hover {
-  background: var(--primary-lighter);
-  color: white !important;
-}
-
-.user-info {
-  color: var(--text-primary);
-  font-size: 14px;
-  display: none;
-}
-
-.user-info.visible {
-  display: block;
-}
-
-.logout-btn {
-  color: var(--error-color);
-  cursor: pointer;
-  margin-left: 10px;
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-.logout-btn:hover {
-  color: var(--error-dark);
-}
-
-/* ========================================
    CONTAINER & CARD STYLES
    ======================================== */
 
@@ -183,39 +143,6 @@ nav a:hover {
 }
 
 /* ========================================
-   FORM STYLES
-   ======================================== */
-
-.form-group {
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  display: block;
-  color: var(--text-primary);
-  font-weight: 500;
-  margin-bottom: 8px;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  font-size: 14px;
-  transition: border-color 0.3s;
-  font-family: inherit;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: var(--primary-light);
-  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
-}
-
-/* ========================================
    BUTTON STYLES
    ======================================== */
 
@@ -249,109 +176,41 @@ nav a:hover {
   background: var(--primary-lighter);
 }
 
-/* ========================================
-   MODAL STYLES
-   ======================================== */
-
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0,0,0,0.5);
+a.btn {
+  display: inline-block;
+  text-decoration: none;
 }
 
-.modal.show {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.btn-outline {
+  background: transparent;
+  color: var(--primary-light);
+  border: 2px solid var(--primary-light);
 }
 
-.modal-content {
-  background-color: var(--background-white);
-  padding: 30px;
-  border-radius: 8px;
-  width: 90%;
-  max-width: 350px;
-  box-shadow: var(--shadow-lg);
-}
-
-.modal-close {
-  float: right;
-  font-size: 28px;
-  font-weight: bold;
-  cursor: pointer;
-  color: #999;
-  transition: color 0.3s;
-}
-
-.modal-close:hover {
-  color: #000;
-}
-
-.modal h2 {
-  margin-top: 0;
-  color: var(--text-primary);
-}
-
-.modal-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.modal-form input {
-  padding: 10px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  font-size: 14px;
-}
-
-.modal-form button {
-  padding: 10px;
+.btn-outline:hover {
   background: var(--primary-light);
   color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background 0.3s;
-}
-
-.modal-form button:hover {
-  background: var(--primary-lighter);
 }
 
 /* ========================================
-   ERROR & MESSAGE STYLES
+   HOME PAGE STYLES
    ======================================== */
 
-.error-msg,
-.error-message {
-  color: var(--error-color);
-  font-size: 13px;
-  display: none;
-  background: #fadbd8;
-  padding: 12px;
-  border-radius: 6px;
-  margin-bottom: 20px;
-  text-align: center;
+.highlights {
+  margin: 16px 0 24px 20px;
+  color: var(--text-secondary);
+  line-height: 1.8;
 }
 
-.error-msg.visible,
-.error-message.visible {
-  display: block;
+.cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.info-text {
-  text-align: center;
-  color: var(--text-light);
-  font-size: 12px;
-  margin-top: 15px;
+nav a[aria-current="page"] {
+  color: var(--primary-light);
+  border-bottom: 2px solid var(--primary-light);
 }
 
 /* ========================================
@@ -364,65 +223,6 @@ footer {
   background: var(--primary-color);
   color: white;
   font-size: 13px;
-}
-
-/* ========================================
-   LOGIN PAGE STYLES
-   ======================================== */
-
-body.login-page {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.login-container {
-  background: var(--background-white);
-  padding: 40px;
-  border-radius: 8px;
-  box-shadow: var(--shadow-xl);
-  width: 100%;
-  max-width: 400px;
-}
-
-.login-container h1 {
-  text-align: center;
-  color: var(--text-primary);
-  margin-bottom: 30px;
-  font-size: 28px;
-}
-
-/* ========================================
-   LOGIN PROMPT
-   ======================================== */
-
-.login-prompt {
-  background: var(--primary-light);
-  color: white;
-  padding: 20px;
-  border-radius: 8px;
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.login-prompt a {
-  color: white;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* ========================================
-   ACCESS CONTROL
-   ======================================== */
-
-.restricted {
-  display: none;
-}
-
-.restricted.visible {
-  display: block;
 }
 
 /* ========================================
@@ -545,223 +345,6 @@ body.login-page {
   border: 1px solid var(--border-color);
   border-radius: 8px;
   box-shadow: var(--shadow-sm);
-}
-
-/* ========================================
-   SIMULATOR STYLES
-   ======================================== */
-
-.simulator-section {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin: 20px 0;
-  align-items: flex-end;
-}
-
-.team-selector {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-  min-width: 200px;
-}
-
-.team-selector label {
-  font-weight: 600;
-  color: var(--text-primary);
-  font-size: 14px;
-}
-
-.team-selector select {
-  padding: 10px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  font-size: 14px;
-  background-color: var(--background-white);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: border-color 0.3s;
-}
-
-.team-selector select:hover {
-  border-color: var(--primary-light);
-}
-
-.team-selector select:focus {
-  outline: none;
-  border-color: var(--primary-light);
-  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
-}
-
-.simulate-btn {
-  padding: 10px 24px;
-  background: var(--primary-light);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
-  white-space: nowrap;
-}
-
-.simulate-btn:hover {
-  background: var(--primary-lighter);
-  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
-  transform: translateY(-2px);
-}
-
-.simulate-btn:active {
-  transform: translateY(0);
-}
-
-#simulationResults {
-  margin-top: 20px;
-}
-
-.simulation-result {
-  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-  padding: 30px;
-  border-radius: 8px;
-  border-left: 4px solid var(--primary-light);
-  box-shadow: var(--shadow-md);
-}
-
-.simulation-result h3 {
-  margin-top: 0;
-  color: var(--text-primary);
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.score-display {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  gap: 20px;
-  margin: 20px 0;
-}
-
-.team-score {
-  text-align: center;
-  flex: 1;
-}
-
-.team-name {
-  font-weight: 600;
-  color: var(--text-primary);
-  font-size: 16px;
-  margin: 0 0 10px 0;
-}
-
-.score {
-  font-size: 48px;
-  font-weight: bold;
-  color: var(--primary-light);
-  margin: 0;
-}
-
-.vs {
-  font-size: 14px;
-  color: var(--text-light);
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.result-text {
-  text-align: center;
-  font-size: 18px;
-  color: var(--text-primary);
-  margin: 20px 0 0 0;
-}
-
-/* ========================================
-   LEAGUE TABLE STYLES
-   ======================================== */
-
-.loading-msg {
-  text-align: center;
-  padding: 40px;
-  color: var(--text-secondary);
-  font-size: 16px;
-}
-
-.league-table {
-  width: 100%;
-  border-collapse: collapse;
-  box-shadow: var(--shadow-sm);
-  background: var(--background-white);
-}
-
-.league-table thead {
-  background: var(--primary-color);
-  color: white;
-}
-
-.league-table th {
-  padding: 15px 10px;
-  text-align: left;
-  font-weight: 600;
-  border-bottom: 2px solid var(--primary-dark);
-}
-
-.league-table td {
-  padding: 12px 10px;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.league-table tbody tr {
-  transition: background-color 0.2s;
-}
-
-.league-table tbody tr:hover {
-  background-color: #f8f9fa;
-}
-
-.league-table .team-name {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.league-table .goal-difference {
-  color: var(--text-secondary);
-}
-
-.league-table .points {
-  color: var(--primary-light);
-  font-size: 16px;
-}
-
-.league-table tr.champion-color {
-  border-left: 4px solid #27ae60;
-  background-color: #f0f8f5;
-}
-
-.league-table tr.european-color {
-  border-left: 4px solid #3498db;
-  background-color: #f0f7ff;
-}
-
-.league-table tr.relegation-color {
-  border-left: 4px solid #e74c3c;
-  background-color: #ffe8e8;
-}
-
-@media (max-width: 768px) {
-  .league-table {
-    font-size: 13px;
-  }
-
-  .league-table th,
-  .league-table td {
-    padding: 8px 5px;
-  }
-
-  .league-table th {
-    white-space: nowrap;
-  }
 }
 
 /* ========================================
