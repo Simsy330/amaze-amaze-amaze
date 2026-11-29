@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
+  <title>About | Matthew Sims</title>
+  <meta name="description" content="About Matthew Sims, Mathematics graduate and technical data analyst.">
   <link rel="stylesheet" href="theme.css">
 </head>
 <body>
@@ -16,102 +17,50 @@
 <nav>
   <div>
     <a href="index.html">Home</a>
-    <a href="about.html">About</a>
+    <a href="about.html" aria-current="page">About</a>
     <a href="project.html">Projects</a>
-    <a href="league.html">League Table</a>
-  </div>
-  <div>
-    <span class="user-info" id="userInfo">Welcome, <span id="username"></span> <a href="#" class="logout-btn" onclick="logout(event)">Logout</a></span>
-    <a href="#" class="login-btn-nav" id="loginBtn" onclick="openLoginModal(event)">Login</a>
   </div>
 </nav>
 
-<div id="loginModal" class="modal">
-  <div class="modal-content">
-    <span class="modal-close" onclick="closeLoginModal()">&times;</span>
-    <h2>Login</h2>
-    <div class="error-msg" id="errorMsg"></div>
-    <form class="modal-form" onsubmit="handleLogin(event)">
-      <input type="text" id="username-input" placeholder="Username" required>
-      <input type="password" id="password-input" placeholder="Password" required>
-      <button type="submit">Sign In</button>
-    </form>
-    <p style="text-align: center; font-size: 12px; color: #95a5a6; margin-top: 15px;">Demo: matthew / password123</p>
-  </div>
-</div>
-
+<main class="container">
   <div class="card">
     <div class="social-links">
-      <a href="mailto:matthewsims330@gmail.com" title="Email" aria-label="Email">✉️</a>
-      <a href="https://linkedin.com/in/matthewsims330" title="LinkedIn" target="_blank" aria-label="LinkedIn">in</a>
-      <a href="https://github.com/Simsy330" title="GitHub" target="_blank" aria-label="GitHub">⚙️</a>
-      <a href="https://twitter.com/1Simsy1" title="X" target="_blank" aria-label="X">𝕏</a>
+      <a href="mailto:matthewsims330@gmail.com" title="Email" aria-label="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+      </a>
+      <a href="https://linkedin.com/in/matthewsims330" title="LinkedIn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
+      </a>
+      <a href="https://github.com/Simsy330" title="GitHub" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a href="https://twitter.com/1Simsy1" title="X" target="_blank" rel="noopener noreferrer" aria-label="X">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+      </a>
     </div>
-  
+
     <h2>About</h2>
     <div class="about-container">
-      <img src="photo.jpg" alt="Profile photo" class="profile-image">
+      <img src="photo.jpg" alt="Photo of Matthew Sims" class="profile-image">
       <div class="about-text">
-    <p>I’m a Mathematics graduate from the University of Warwick and a technical data analyst specialising in automated
-       analytical workflows, high‑reliability reporting, and interactive data tools. I work extensively with R, Python, 
-       and SQL to clean, validate, and model large datasets, and I build dashboards and reproducible workflows that make 
-       complex analysis accessible to stakeholders.</p>
-       <p>In my current role as a Research Analyst at the Universities and Colleges Employers Association, I design and deliver 
-        end‑to‑end data processes for sector‑wide surveys, develop Shiny dashboards, and model multi‑billion‑pound pay scenarios 
-        for over 300,000 higher education staff. My work focuses on accuracy, clarity, and building systems that scale.</p>
-        <p>I enjoy translating technical requirements into robust solutions, improving data quality, and collaborating across teams 
-          to deliver reliable outputs under tight deadlines. Outside of work, I’ve volunteered with the Trussell Trust, supporting 
-          food distribution and contributing to process improvements during high‑demand periods.</p>      </div>
-    </div>  </div>
-
-</div>
+        <p>I’m a Mathematics graduate from the University of Warwick and a technical data analyst specialising in automated
+          analytical workflows, high‑reliability reporting, and interactive data tools. I work extensively with R, Python,
+          and SQL to clean, validate, and model large datasets, and I build dashboards and reproducible workflows that make
+          complex analysis accessible to stakeholders.</p>
+        <p>In my current role as a Research Analyst at the Universities and Colleges Employers Association, I design and deliver
+          end‑to‑end data processes for sector‑wide surveys, develop Shiny dashboards, and model multi‑billion‑pound pay scenarios
+          for over 300,000 higher education staff. My work focuses on accuracy, clarity, and building systems that scale.</p>
+        <p>I enjoy translating technical requirements into robust solutions, improving data quality, and collaborating across teams
+          to deliver reliable outputs under tight deadlines. Outside of work, I’ve volunteered with the Trussell Trust, supporting
+          food distribution and contributing to process improvements during high‑demand periods.</p>
+      </div>
+    </div>
+  </div>
+</main>
 
 <footer>
-  <p>Valid as at 28/03/2026</p>
+  <p>Last updated November 2026</p>
 </footer>
-
-<script src="script.js"></script>
-<script>
-  // Page-specific adaptations
-  function openLoginModal(event) {
-    event.preventDefault();
-    const modal = document.getElementById('loginModal');
-    if (modal) modal.classList.add('show');
-  }
-  
-  function closeLoginModal() {
-    const modal = document.getElementById('loginModal');
-    const errorMsg = document.getElementById('errorMsg');
-    if (modal) modal.classList.remove('show');
-    if (errorMsg) errorMsg.style.display = 'none';
-  }
-  
-  function handleLogin(event) {
-    event.preventDefault();
-    const username = document.getElementById('username-input').value;
-    const password = document.getElementById('password-input').value;
-    const errorMsg = document.getElementById('errorMsg');
-    
-    if (username === 'matthew' && password === 'password123') {
-      localStorage.setItem('loggedIn', 'true');
-      localStorage.setItem('username', username);
-      closeLoginModal();
-      location.reload();
-    } else {
-      if (errorMsg) {
-        errorMsg.textContent = 'Invalid username or password';
-        errorMsg.style.display = 'block';
-      }
-    }
-  }
-  
-  function logout(event) {
-    event.preventDefault();
-    localStorage.removeItem('loggedIn');
-    localStorage.removeItem('username');
-    location.reload();
-  }
-</script>
 
 </body>
 </html>
