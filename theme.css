@@ -381,8 +381,13 @@ footer {
   box-shadow: var(--shadow-md);
 }
 
+picture {
+  display: block;
+}
+
 .project-thumb {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
@@ -507,6 +512,7 @@ footer {
 .dashboard-launch img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
@@ -1031,6 +1037,50 @@ footer {
     border: none;
     padding: 0;
     font-size: 22pt;
+  }
+
+  /* Fit the CV on one A4 page */
+  .page-cv body,
+  .page-cv .card p,
+  .page-cv .cv-entry ul {
+    font-size: 10pt;
+    line-height: 1.45;
+    color: black;
+  }
+
+  .page-cv .card {
+    padding: 0;
+  }
+
+  .page-cv .cv section {
+    margin-top: 10pt;
+  }
+
+  .page-cv .cv h3 {
+    font-size: 11pt;
+    margin-bottom: 6pt;
+    padding-bottom: 3pt;
+    border-bottom-width: 1pt;
+  }
+
+  .page-cv .cv-entries,
+  .page-cv .skills {
+    gap: 6pt;
+  }
+
+  .page-cv .skill-group h4 {
+    font-size: 10pt;
+    margin-bottom: 3pt;
+  }
+
+  .page-cv .skill-group,
+  .page-cv .cv section {
+    break-inside: avoid;
+  }
+
+  .page-cv .tag-list li {
+    font-size: 8.5pt;
+    padding: 1pt 7pt;
   }
 
   .cv-dates {

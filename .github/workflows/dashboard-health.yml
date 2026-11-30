@@ -1,0 +1,57 @@
+# Every Monday, opens each live dashboard, clicks through every tab and looks
+# for errors. If it finds any, it opens a GitHub issue (or comments on the open
+# one), so you hear about a broken dashboard before a visitor does.
+# Run it any time from the Actions tab: "Dashboard health" > "Run workflow".
+name: Dashboard health
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Check dashboards
+        id: check
+        continue-on-error: true
+        run: python scripts/check_dashboards.py --report report.md
+
+      - name: Add the report to the run summary
+        if: always()
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update an issue
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create dashboard-health --color D93F0B \
+            --description "Found by the weekly dashboard health check" 2>/dev/null || true
+          existing=$(gh issue list --label dashboard-health --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file report.md
+          else
+            gh issue create --title "Dashboard health check found errors" \
+              --label dashboard-health --body-file report.md
+          fi
+
+      - name: Fail the run so it shows red in Actions
+        if: steps.check.outcome == 'failure'
+        run: exit 1

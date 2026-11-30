@@ -1,0 +1,57 @@
+# Rebuilds assets/cv.pdf from the CV page whenever the CV changes on dev, and
+# commits it back to dev. Merging dev into main then publishes the new PDF.
+name: CV PDF
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "_data/cv.yml"
+      - "cv.html"
+      - "theme.css"
+      - "_includes/cv-*.html"
+      - "_includes/skills.html"
+      - "scripts/make_cv_pdf.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Build the site
+        run: bundle exec jekyll build --baseurl "" --destination _site_pdf
+
+      - name: Save the CV page as a PDF
+        run: |
+          python -m http.server 8000 --directory _site_pdf &
+          sleep 2
+          python scripts/make_cv_pdf.py --url http://localhost:8000/cv.html
+
+      - name: Commit the PDF if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cv.pdf
+          git diff --cached --quiet || git commit -m "Update CV PDF"
+          git push

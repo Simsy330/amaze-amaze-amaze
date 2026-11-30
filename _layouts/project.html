@@ -3,6 +3,27 @@ layout: default
 ---
 {%- include project-image.html project=page -%}
 {%- assign screenshot = project_image -%}
+{%- comment -%} Project details for search engines (schema.org) {%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.summary | default: page.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  {%- if page.live_url %}
+  "sameAs": {{ page.live_url | jsonify }},
+  {%- endif %}
+  "image": {{ screenshot | absolute_url | jsonify }},
+  "applicationCategory": "Data visualisation dashboard",
+  "operatingSystem": "Web browser",
+  "keywords": {{ page.tools | join: ', ' | jsonify }},
+  {%- if page.code_url %}
+  "codeRepository": {{ page.code_url | jsonify }},
+  {%- endif %}
+  "author": { "@type": "Person", "name": {{ site.data.cv.name | jsonify }}, "url": {{ '/about.html' | absolute_url | jsonify }} }
+}
+</script>
   <article class="card">
     <p class="breadcrumb"><a href="{{ '/project.html' | relative_url }}">&larr; All projects</a></p>
     <h2>{{ page.title }}</h2>
@@ -40,7 +61,8 @@ layout: default
     <h3 class="screen-only">Try it</h3>
     <p class="print-only">Live dashboard: {{ page.live_url }}</p>
     <div class="dashboard-launch" id="dashboard">
-      <img src="{{ screenshot | relative_url }}" alt="Screenshot of the {{ page.title }} dashboard" loading="lazy">
+      {%- capture shot_alt %}Screenshot of the {{ page.title }} dashboard{% endcapture %}
+      {%- include project-picture.html project=page alt=shot_alt sizes="(max-width: 1240px) calc(100vw - 120px), 1100px" %}
       <button type="button" class="btn btn-secondary" id="loadDashboard">Load live dashboard here</button>
     </div>
     <p class="breadcrumb">Hosted on shinyapps.io, so it may take a few seconds to wake up.</p>

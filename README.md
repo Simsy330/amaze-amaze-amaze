@@ -16,6 +16,10 @@ https://simsy330.github.io/amaze-amaze-amaze/
 - `theme.css`: all styling, including dark mode and the light/dark toggle.
 - `.github/workflows/check-site.yml`: on every pull request into `main` or `dev`, builds the site, checks for broken links and runs Lighthouse (accessibility below 90 fails; performance, best practices and SEO show warnings). Settings in `lighthouserc.json`.
 - `scripts/screenshot_dashboards.py`: screenshots each project's live dashboard into `assets/projects/<project>.png`, which the site then uses automatically. Run it locally (`pip install playwright`, then `python scripts/screenshot_dashboards.py --channel chrome`), or from the Actions tab with **Dashboard screenshots > Run workflow**, which opens a pull request into `dev` for you to review.
+- `scripts/make_thumbnails.py`: makes 480/960/1280px WebP copies of the project screenshots, which pages load instead of the full PNGs (about a third of the size). The screenshot script runs it automatically.
+- `scripts/check_dashboards.py` and `.github/workflows/dashboard-health.yml`: every Monday, opens each live dashboard, clicks through every tab and looks for Shiny errors. If it finds any, it opens a GitHub issue labelled `dashboard-health` (or comments on the open one). Run it any time from Actions > **Dashboard health** > Run workflow.
+- `scripts/make_cv_pdf.py` and `.github/workflows/cv-pdf.yml`: rebuild `assets/cv.pdf` from the CV page whenever the CV changes on `dev`, and commit it back to `dev`. The CV page's **Download PDF** button links to it. To make it locally, run the preview, then `python scripts/make_cv_pdf.py --channel chrome`.
+- Python scripts need `pip install playwright pillow`; shared helpers are in `scripts/dashboards.py`.
 - Printing any page gives a clean, light layout without the menu or buttons.
 - `favicon.svg`, `photo.jpg`: site icon and profile photo.
 

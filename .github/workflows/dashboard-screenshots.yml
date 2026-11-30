@@ -27,7 +27,7 @@ jobs:
 
       - name: Install Playwright
         run: |
-          pip install playwright
+          pip install playwright pillow
           playwright install --with-deps chromium
 
       - name: Take screenshots
@@ -43,5 +43,7 @@ jobs:
           body: |
             Automatic screenshots of the live dashboards, taken by `scripts/screenshot_dashboards.py`.
             Check that they show what you're happy to have on the site before merging.
-          add-paths: assets/projects/*.png
+          add-paths: |
+            assets/projects/*.png
+            assets/projects/*.webp
           delete-branch: true

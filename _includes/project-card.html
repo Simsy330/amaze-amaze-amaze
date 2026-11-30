@@ -2,11 +2,10 @@
   One project card. include.project: a document from _projects/.
   Used on the Projects page and the home page.
 {%- endcomment -%}
-{%- include project-image.html project=include.project %}
-{%- assign card_thumb = project_image %}
 <article class="project-card" data-tools="{{ include.project.tools | join: '|' }}">
   <a href="{{ include.project.url | relative_url }}" tabindex="-1" aria-hidden="true">
-    <img class="project-thumb" src="{{ card_thumb | relative_url }}" alt="" loading="lazy">
+    {%- include project-picture.html project=include.project class="project-thumb" alt=""
+        sizes="(max-width: 768px) calc(100vw - 80px), 560px" %}
   </a>
   <div class="project-card-body">
     <h3><a href="{{ include.project.url | relative_url }}">{{ include.project.title }}</a></h3>
