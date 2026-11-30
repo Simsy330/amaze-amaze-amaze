@@ -34,10 +34,11 @@ class HeadReader(HTMLParser):
         self.description = ""
         self.noindex = False
         self._in_title = False
+        self._title_done = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "title":
+        if tag == "title" and not self._title_done:
             self._in_title = True
         elif tag == "meta" and attrs.get("name") == "description":
             self.description = attrs.get("content", "")
@@ -45,8 +46,9 @@ class HeadReader(HTMLParser):
             self.noindex = True
 
     def handle_endtag(self, tag):
-        if tag == "title":
+        if tag == "title" and self._in_title:
             self._in_title = False
+            self._title_done = True  # ignore later <title>s, e.g. inside SVG charts
 
     def handle_data(self, data):
         if self._in_title:

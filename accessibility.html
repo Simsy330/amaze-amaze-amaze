@@ -1,0 +1,46 @@
+---
+title: Accessibility
+description: How this website supports keyboard use, screen readers, colour contrast, dark mode and reduced motion, and how to report a problem.
+---
+  <article class="card prose">
+    <h2>Accessibility</h2>
+    <p>I want everyone to be able to use this site, whatever device or assistive technology they use.
+       It aims to meet the <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a>
+       at level AA.</p>
+
+    <h3>What the site supports</h3>
+    <ul>
+      <li><strong>Keyboard:</strong> everything works without a mouse. Press Tab on any page to reveal
+          a "Skip to content" link, and every link and button shows a clear outline when focused.
+          On the <a href="{{ '/explore.html' | relative_url }}">inflation chart</a>, the arrow keys step
+          through the months.</li>
+      <li><strong>Screen readers:</strong> pages use proper headings, landmarks and labels. Charts have a
+          text description and a table view of the same numbers.</li>
+      <li><strong>Colour and contrast:</strong> text and controls meet at least a 4.5:1 contrast ratio in
+          both light and dark themes, and colour is never the only way information is shown.</li>
+      <li><strong>Dark mode:</strong> the site follows your device setting, or you can switch with the
+          button at the top right of every page.</li>
+      <li><strong>Reduced motion:</strong> if your device asks for less motion, animations and smooth
+          scrolling are turned off.</li>
+      <li><strong>Zoom and small screens:</strong> layouts adapt to narrow screens and to browser zoom.</li>
+      <li><strong>Printing:</strong> every page prints in a clean black-on-white layout.</li>
+    </ul>
+
+    <h3>Known limitations</h3>
+    <ul>
+      <li>The live dashboards on the project pages are separate Shiny apps hosted on shinyapps.io.
+          They load only when you choose to open them, and their accessibility may not match this site's.
+          Each project page describes what its dashboard shows in text.</li>
+    </ul>
+
+    <h3>How it's checked</h3>
+    <p>Every change is tested automatically before it goes live, including a Lighthouse accessibility check
+       that must score at least 90 out of 100, and a check for broken links.</p>
+
+    <h3>Reporting a problem</h3>
+    <p>If something doesn't work for you, please
+       {% if site.data.cv.email %}<a href="mailto:{{ site.data.cv.email }}?subject=Accessibility%20problem">email me</a>{% else %}get in touch{% endif %}
+       and describe the page and what went wrong.</p>
+
+    <p class="calc-note">This statement was last reviewed in {{ site.time | date: "%B %Y" }}.</p>
+  </article>
