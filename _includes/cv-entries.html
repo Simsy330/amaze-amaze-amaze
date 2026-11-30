@@ -1,0 +1,22 @@
+{%- comment -%}
+  A list of CV entries (experience, education or volunteering).
+  include.items: the entries; each has role or qualification, org, start, end, points.
+{%- endcomment -%}
+<ol class="cv-entries">
+  {%- for item in include.items %}
+  {%- capture dates %}{% include cv-dates.html item=item %}{% endcapture %}
+  {%- assign dates = dates | strip %}
+  <li class="cv-entry">
+    <div class="cv-entry-head">
+      <h4>{{ item.role | default: item.qualification }}</h4>
+      {%- if dates != "" %}<span class="cv-dates">{{ dates }}</span>{% endif %}
+    </div>
+    <p class="cv-org">{{ item.org }}</p>
+    {%- if item.points %}
+    <ul>
+      {%- for point in item.points %}<li>{{ point }}</li>{% endfor %}
+    </ul>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ol>

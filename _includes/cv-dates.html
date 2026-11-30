@@ -1,0 +1,8 @@
+{%- comment -%} Prints "start – end", "start", "end" or nothing, for a CV entry. {%- endcomment -%}
+{%- if include.item.start and include.item.end -%}
+  {{ include.item.start }} – {{ include.item.end }}
+{%- elsif include.item.start -%}
+  {{ include.item.start }}
+{%- elsif include.item.end and include.item.end != 'Present' -%}
+  {{ include.item.end }}
+{%- endif -%}

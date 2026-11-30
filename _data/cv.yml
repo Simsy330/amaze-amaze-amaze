@@ -1,0 +1,66 @@
+# One source for the CV page (cv.html), the About page's skills and timeline,
+# and the profile data search engines read.
+#
+# Dates: write them as text, e.g. "2023" or "Sep 2023". Leave blank to hide.
+# Anything blank is simply left out of the page.
+
+name: Matthew Sims
+headline: Research Analyst · Data analyst working in R, Python and SQL
+email: matthewsims330@gmail.com
+links:
+  - label: LinkedIn
+    url: https://linkedin.com/in/matthewsims330
+  - label: GitHub
+    url: https://github.com/Simsy330
+
+summary: >-
+  Mathematics graduate and technical data analyst specialising in automated analytical
+  workflows, high-reliability reporting and interactive data tools. I clean, validate and
+  model large datasets in R, Python and SQL, and build dashboards and reproducible workflows
+  that make complex analysis accessible to stakeholders.
+
+# Most recent first
+experience:
+  - role: Research Analyst
+    org: Universities and Colleges Employers Association (UCEA)
+    start:            # TODO e.g. "2023"
+    end: Present
+    points:
+      - Design and deliver end-to-end data processes for sector-wide surveys.
+      - Develop Shiny dashboards that put survey and pay data in stakeholders' hands.
+      - Model multi-billion-pound pay scenarios covering over 300,000 higher education staff.
+  # Add earlier roles in the same format:
+  # - role:
+  #   org:
+  #   start:
+  #   end:
+  #   points:
+  #     -
+
+education:
+  - qualification: Mathematics degree   # TODO e.g. "BSc Mathematics" or "MMath", plus classification
+    org: University of Warwick
+    start:            # TODO
+    end:              # TODO
+
+volunteering:
+  - role: Volunteer
+    org: Trussell Trust
+    start:
+    end:
+    points:
+      - Supported food distribution and contributed to process improvements during high-demand periods.
+
+skills:
+  - group: Languages
+    items: [R, Python, SQL]
+  - group: Tools
+    items: [Shiny, bslib, plotly, DT]
+  - group: Techniques
+    items:
+      - Data cleaning and validation
+      - Statistical modelling
+      - Pay and cost modelling
+      - Survey data processing
+      - Dashboard design
+      - Reproducible workflows

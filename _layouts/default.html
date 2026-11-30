@@ -42,12 +42,19 @@
   {%- if page.noindex or empty_section %}
   <meta name="robots" content="noindex">
   {%- endif %}
+  {%- if page.person_schema %}
+  {% include person-schema.html %}
+  {%- endif %}
   <link rel="stylesheet" href="{{ '/theme.css' | relative_url }}">
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
 </head>
-<body>
+{%- assign page_name = page.url | remove_first: '/' | remove: '.html' | replace: '/', '-' | default: 'index' %}
+<body class="page-{{ page_name }}">
 
 <a class="skip-link" href="#main">Skip to content</a>
+{%- if page.reading_aids %}
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="readingProgress"></div></div>
+{%- endif %}
 
 <header>
   <h1>{{ site.header_title }}</h1>
@@ -69,13 +76,51 @@
   </div>
 </nav>
 
-<main id="main" class="{{ page.container | default: 'container' }}">
+<main id="main" tabindex="-1" class="{{ page.container | default: 'container' }}">
 {{ content }}
 </main>
 
 <footer>
   <p>Last updated {{ site.time | date: "%B %Y" }}</p>
 </footer>
+
+{%- if page.reading_aids %}
+<a href="#main" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
+
+<script>
+  // Reading progress bar and back-to-top button for long pages
+  (function () {
+    var bar = document.getElementById('readingProgress');
+    var top = document.getElementById('backToTop');
+    var ticking = false;
+
+    function update() {
+      var doc = document.documentElement;
+      var scrollable = doc.scrollHeight - window.innerHeight;
+      var progress = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
+      bar.style.transform = 'scaleX(' + progress + ')';
+      top.classList.toggle('visible', window.scrollY > window.innerHeight * 0.75);
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+
+    top.addEventListener('click', function (event) {
+      event.preventDefault();
+      var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      document.getElementById('main').focus({ preventScroll: true });
+    });
+
+    update();
+  })();
+</script>
+{%- endif %}
 
 <script>
   // Light/dark toggle: follows the device setting until the visitor picks one, then remembers it

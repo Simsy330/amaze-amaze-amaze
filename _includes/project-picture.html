@@ -1,0 +1,24 @@
+{%- comment -%}
+  A project's image as a responsive <picture>.
+  include.project: the project; include.class / include.alt: passed to the <img>;
+  include.sizes: how wide it's shown, so the browser picks the right file.
+  Uses the 480/960/1280px WebP versions from scripts/make_thumbnails.py when they
+  exist, falling back to the full image.
+{%- endcomment -%}
+{%- include project-image.html project=include.project -%}
+{%- assign pic_base = project_image | remove: '.png' -%}
+{%- assign pic_480 = pic_base | append: '-480.webp' -%}
+{%- assign pic_960 = pic_base | append: '-960.webp' -%}
+{%- assign pic_480_file = site.static_files | where: 'path', pic_480 | first -%}
+{%- assign pic_960_file = site.static_files | where: 'path', pic_960 | first -%}
+{%- assign pic_1280 = pic_base | append: '-1280.webp' -%}
+{%- assign pic_1280_file = site.static_files | where: 'path', pic_1280 | first -%}
+<picture>
+  {%- if pic_480_file and pic_960_file %}
+  <source type="image/webp"
+          srcset="{{ pic_480 | relative_url }} 480w, {{ pic_960 | relative_url }} 960w{% if pic_1280_file %}, {{ pic_1280 | relative_url }} 1280w{% endif %}"
+          sizes="{{ include.sizes | default: '100vw' }}">
+  {%- endif %}
+  <img class="{{ include.class }}" src="{{ project_image | relative_url }}" alt="{{ include.alt }}"
+       width="1280" height="720" loading="lazy" decoding="async">
+</picture>

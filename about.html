@@ -2,6 +2,7 @@
 title: About
 og_type: profile
 description: About Matthew Sims, Mathematics graduate and technical data analyst specialising in automated workflows and dashboards.
+person_schema: true
 ---
   <div class="card">
     <div class="social-links">
@@ -35,4 +36,29 @@ description: About Matthew Sims, Mathematics graduate and technical data analyst
           food distribution and contributing to process improvements during high‑demand periods.</p>
       </div>
     </div>
+  </div>
+
+  <div class="card">
+    <h2>Skills</h2>
+    {% include skills.html %}
+  </div>
+
+  <div class="card">
+    <h2>Career</h2>
+    {%- assign cv = site.data.cv %}
+    <ol class="timeline">
+      {%- assign entries = cv.experience | concat: cv.education %}
+      {%- for item in entries %}
+      {%- capture dates %}{% include cv-dates.html item=item %}{% endcapture %}
+      {%- assign dates = dates | strip %}
+      <li class="timeline-item{% if item.qualification %} timeline-education{% endif %}">
+        {%- if dates != "" %}<span class="cv-dates">{{ dates }}</span>{% endif %}
+        <h4>{{ item.role | default: item.qualification }}</h4>
+        <p class="cv-org">{{ item.org }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="cta">
+      <a href="{{ '/cv.html' | relative_url }}" class="btn btn-secondary btn-small">View full CV</a>
+    </p>
   </div>

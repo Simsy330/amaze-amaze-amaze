@@ -10,8 +10,13 @@
 
   --primary-color: light-dark(#2c3e50, #17212b);
   --primary-dark: light-dark(#34495e, #1f2d3a);
-  --primary-light: #3498db;
-  --primary-lighter: #2980b9;
+  /* Accent blue for text, links and borders: darker in light mode, lighter in
+     dark mode, so it stays readable (4.5:1 or better) on both backgrounds. */
+  --primary-light: light-dark(#1f6aa5, #6cb8ee);
+  --primary-lighter: light-dark(#185a8d, #8fcaf3);
+  /* Blue for filled buttons with white text (5:1 contrast in both themes) */
+  --accent-fill: #2471a3;
+  --accent-fill-hover: #1b5e8a;
   --page-bg: light-dark(#fafafa, #0f161d);
   --surface: light-dark(#ffffff, #1a2430);
   --surface-muted: light-dark(#f3f5f7, #222e3b);
@@ -204,12 +209,12 @@ nav a[aria-current="page"] {
 }
 
 .btn-secondary {
-  background: var(--primary-light);
+  background: var(--accent-fill);
   color: white;
 }
 
 .btn-secondary:hover {
-  background: var(--primary-lighter);
+  background: var(--accent-fill-hover);
 }
 
 .btn-outline {
@@ -219,7 +224,8 @@ nav a[aria-current="page"] {
 }
 
 .btn-outline:hover {
-  background: var(--primary-light);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: white;
 }
 
@@ -375,8 +381,13 @@ footer {
   box-shadow: var(--shadow-md);
 }
 
+picture {
+  display: block;
+}
+
 .project-thumb {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
@@ -501,6 +512,7 @@ footer {
 .dashboard-launch img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
@@ -598,6 +610,256 @@ footer {
 }
 
 /* ========================================
+   SKILLS, CAREER TIMELINE AND CV
+   ======================================== */
+
+.skills {
+  display: grid;
+  gap: 18px;
+}
+
+.skill-group h4,
+.cv-entry h4,
+.timeline-item h4 {
+  color: var(--text-primary);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.timeline {
+  list-style: none;
+  position: relative;
+  margin: 8px 0 24px;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--border-color);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  box-shadow: 0 0 0 4px var(--surface);
+}
+
+.timeline-item.timeline-education::before {
+  background: var(--surface);
+  border: 3px solid var(--primary-light);
+}
+
+.timeline-item h4 {
+  margin-bottom: 2px;
+}
+
+.cv-dates {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-light);
+}
+
+.cv-org {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.cv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cv-header h2 {
+  border: none;
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.cv-headline {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.cv-contact {
+  font-size: 14px;
+}
+
+.cv-hint {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.cv section {
+  margin-top: 28px;
+}
+
+.cv h3 {
+  color: var(--text-primary);
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--primary-light);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+
+.cv-entries {
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+
+.cv-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cv-entry-head h4 {
+  margin-bottom: 0;
+}
+
+.cv-entry ul {
+  margin: 6px 0 0 20px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ========================================
+   PROJECT FILTER AND RELATED PROJECTS
+   ======================================== */
+
+.tool-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.tool-filter-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+
+.filter-chip {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filter-chip:hover {
+  border-color: var(--primary-light);
+}
+
+.filter-chip[aria-pressed="true"] {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: white;
+}
+
+.filter-status {
+  font-size: 13px;
+  min-height: 1.2em;
+  margin-top: 6px;
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
+.featured-grid {
+  grid-template-columns: minmax(0, 560px);
+}
+
+/* ========================================
+   READING PROGRESS AND BACK TO TOP
+   ======================================== */
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 300;
+  pointer-events: none;
+}
+
+.reading-progress-bar {
+  height: 100%;
+  background: var(--primary-light);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  color: white;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.back-to-top:hover {
+  background: var(--accent-fill-hover);
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ========================================
    RESPONSIVE DESIGN
    ======================================== */
 
@@ -674,7 +936,14 @@ footer {
   .dashboard-embed,
   .project-meta .btn,
   .project-card .cta,
-  .screen-only {
+  .screen-only,
+  .tool-filter,
+  .filter-status,
+  .related-projects,
+  .reading-progress,
+  .back-to-top,
+  .page-cv header,
+  .page-cv footer {
     display: none !important;
   }
 
@@ -753,6 +1022,73 @@ footer {
 
   h2, h3 {
     break-after: avoid;
+  }
+
+  .cv-entry,
+  .timeline-item {
+    break-inside: avoid;
+  }
+
+  .cv h3 {
+    border-bottom-color: black;
+  }
+
+  .cv-header h2 {
+    border: none;
+    padding: 0;
+    font-size: 22pt;
+  }
+
+  /* Fit the CV on one A4 page */
+  .page-cv body,
+  .page-cv .card p,
+  .page-cv .cv-entry ul {
+    font-size: 10pt;
+    line-height: 1.45;
+    color: black;
+  }
+
+  .page-cv .card {
+    padding: 0;
+  }
+
+  .page-cv .cv section {
+    margin-top: 10pt;
+  }
+
+  .page-cv .cv h3 {
+    font-size: 11pt;
+    margin-bottom: 6pt;
+    padding-bottom: 3pt;
+    border-bottom-width: 1pt;
+  }
+
+  .page-cv .cv-entries,
+  .page-cv .skills {
+    gap: 6pt;
+  }
+
+  .page-cv .skill-group h4 {
+    font-size: 10pt;
+    margin-bottom: 3pt;
+  }
+
+  .page-cv .skill-group,
+  .page-cv .cv section {
+    break-inside: avoid;
+  }
+
+  .page-cv .tag-list li {
+    font-size: 8.5pt;
+    padding: 1pt 7pt;
+  }
+
+  .cv-dates {
+    color: black;
+  }
+
+  .page-cv main a[href^="http"]::after {
+    content: none;
   }
 
   footer {

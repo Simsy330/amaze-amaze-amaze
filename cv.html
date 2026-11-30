@@ -1,0 +1,62 @@
+---
+title: CV
+description: CV of Matthew Sims, Research Analyst and data analyst working in R, Python and SQL.
+person_schema: true
+---
+{%- assign cv = site.data.cv -%}
+  <article class="card cv">
+    <div class="cv-header">
+      <div>
+        <h2>{{ cv.name }}</h2>
+        <p class="cv-headline">{{ cv.headline }}</p>
+        <p class="cv-contact">
+          <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
+          {%- for link in cv.links %} · <a href="{{ link.url }}">{{ link.url | remove: 'https://' }}</a>{% endfor %}
+        </p>
+      </div>
+      {%- assign cv_pdf = site.static_files | where: 'path', '/assets/cv.pdf' | first %}
+      <p class="cta screen-only">
+        {%- if cv_pdf %}
+        <a href="{{ '/assets/cv.pdf' | relative_url }}" class="btn btn-secondary btn-small" download="Matthew-Sims-CV.pdf">Download PDF</a>
+        <button type="button" class="btn btn-outline btn-small" onclick="window.print()">Print</button>
+        {%- else %}
+        <button type="button" class="btn btn-secondary btn-small" onclick="window.print()">Save as PDF</button>
+        {%- endif %}
+      </p>
+    </div>
+    {%- unless cv_pdf %}
+    <p class="screen-only cv-hint">"Save as PDF" opens your browser's print window: choose <strong>Save as PDF</strong> there.</p>
+    {%- endunless %}
+
+    <section>
+      <h3>Profile</h3>
+      <p>{{ cv.summary }}</p>
+    </section>
+
+    <section>
+      <h3>Experience</h3>
+      {% include cv-entries.html items=cv.experience %}
+    </section>
+
+    <section>
+      <h3>Education</h3>
+      {% include cv-entries.html items=cv.education %}
+    </section>
+
+    <section>
+      <h3>Skills</h3>
+      {% include skills.html %}
+    </section>
+
+    {%- if cv.volunteering %}
+    <section>
+      <h3>Volunteering</h3>
+      {% include cv-entries.html items=cv.volunteering %}
+    </section>
+    {%- endif %}
+
+    <section class="screen-only">
+      <h3>Projects</h3>
+      <p>See <a href="{{ '/project.html' | relative_url }}">my projects</a> for live dashboards and write-ups.</p>
+    </section>
+  </article>
