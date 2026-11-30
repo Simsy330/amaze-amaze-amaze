@@ -31,6 +31,8 @@ nav:
     url: /about.html
   - title: Projects
     url: /project.html
+  - title: CV
+    url: /cv.html
   - title: Notes
     url: /notes.html
     needs_posts: true
@@ -57,12 +59,14 @@ defaults:
     values:
       layout: project
       nav_section: /project.html
+      reading_aids: true   # reading progress bar and back-to-top button
   - scope:
       path: ""
       type: posts
     values:
       layout: post
       nav_section: /notes.html
+      reading_aids: true
       permalink: /notes/:year/:title.html
 
 exclude:

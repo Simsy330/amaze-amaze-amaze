@@ -7,9 +7,10 @@ https://simsy330.github.io/amaze-amaze-amaze/
 
 - `_layouts/default.html`: the shared page frame (head tags, header, menu, footer). Change these once here.
 - `_config.yml`: site title, header text, tagline, menu links and the site address.
-- `index.html`, `about.html`, `project.html`, `404.html`: page content only. The block between the `---` lines at the top sets each page's title and description.
+- `index.html`, `about.html`, `project.html`, `cv.html`, `404.html`: page content only. The block between the `---` lines at the top sets each page's title and description.
 - `_projects/`: one Markdown file per project. Each becomes a card on the Projects page and its own page. To add a project, copy an existing file and edit the details at the top. Each file follows a case-study outline (problem, approach, result) and can show optional headline numbers (`stats:`). Screenshots go in `assets/projects/`.
-- `_layouts/project.html`: the frame for individual project pages.
+- `_layouts/project.html`: the frame for individual project pages. Each project page lists related projects (sharing a tool) and has a reading progress bar and back-to-top button; the Projects page can be filtered by tool.
+- `_data/cv.yml`: your CV in one file: headline, roles, education, skills and volunteering. It feeds the CV page (`cv.html`, which prints as a clean PDF), the Skills and Career sections on the About page, and the profile data search engines read. Fill in the dates marked `TODO`; blank fields are simply left out.
 - `_posts/`: notes (blog posts), one Markdown file each, named `YYYY-MM-DD-title.md`. The first published note adds **Notes** to the menu and switches on the RSS feed (`feed.xml`). `_drafts/example-note.md` shows the format; drafts are never published (preview them with `bundle exec jekyll serve --drafts`).
 - `assets/share/`: link-preview images, one per page, used automatically in LinkedIn/Slack/X previews. After adding or renaming pages, rebuild them: `bundle exec jekyll build`, then `python scripts/make_share_images.py --channel chrome`.
 - `theme.css`: all styling, including dark mode and the light/dark toggle.

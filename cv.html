@@ -1,0 +1,52 @@
+---
+title: CV
+description: CV of Matthew Sims, Research Analyst and data analyst working in R, Python and SQL.
+person_schema: true
+---
+{%- assign cv = site.data.cv -%}
+  <article class="card cv">
+    <div class="cv-header">
+      <div>
+        <h2>{{ cv.name }}</h2>
+        <p class="cv-headline">{{ cv.headline }}</p>
+        <p class="cv-contact">
+          <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
+          {%- for link in cv.links %} · <a href="{{ link.url }}">{{ link.url | remove: 'https://' }}</a>{% endfor %}
+        </p>
+      </div>
+      <button type="button" class="btn btn-secondary btn-small screen-only" onclick="window.print()">Download PDF</button>
+    </div>
+    <p class="screen-only cv-hint">"Download PDF" opens your browser's print window: choose <strong>Save as PDF</strong>.</p>
+
+    <section>
+      <h3>Profile</h3>
+      <p>{{ cv.summary }}</p>
+    </section>
+
+    <section>
+      <h3>Experience</h3>
+      {% include cv-entries.html items=cv.experience %}
+    </section>
+
+    <section>
+      <h3>Education</h3>
+      {% include cv-entries.html items=cv.education %}
+    </section>
+
+    <section>
+      <h3>Skills</h3>
+      {% include skills.html %}
+    </section>
+
+    {%- if cv.volunteering %}
+    <section>
+      <h3>Volunteering</h3>
+      {% include cv-entries.html items=cv.volunteering %}
+    </section>
+    {%- endif %}
+
+    <section class="screen-only">
+      <h3>Projects</h3>
+      <p>See <a href="{{ '/project.html' | relative_url }}">my projects</a> for live dashboards and write-ups.</p>
+    </section>
+  </article>

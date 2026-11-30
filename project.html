@@ -3,34 +3,51 @@ title: Projects
 description: "Projects by Matthew Sims: interactive Shiny dashboards and data tools."
 ---
 {%- assign projects = site.projects | sort: 'order' -%}
+{%- assign all_tools = projects | map: 'tools' | uniq | sort_natural -%}
   <div class="card">
     <h2>Projects</h2>
     <p>A selection of dashboards and data tools I've built. Open a project for the full write-up and a live demo.</p>
 
-    <div class="project-grid">
+    {%- if all_tools.size > 1 %}
+    <div class="tool-filter" role="group" aria-label="Filter projects by tool">
+      <span class="tool-filter-label">Filter by tool:</span>
+      <button type="button" class="filter-chip" data-tool="" aria-pressed="true">All</button>
+      {%- for tool in all_tools %}
+      <button type="button" class="filter-chip" data-tool="{{ tool }}" aria-pressed="false">{{ tool }}</button>
+      {%- endfor %}
+    </div>
+    <p class="filter-status" id="filterStatus" role="status" aria-live="polite"></p>
+    {%- endif %}
+
+    <div class="project-grid" id="projectGrid">
       {%- for project in projects %}
-      {%- include project-image.html project=project %}
-      {%- assign thumb = project_image %}
-      <article class="project-card">
-        <a href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true">
-          <img class="project-thumb" src="{{ thumb | relative_url }}" alt="" loading="lazy">
-        </a>
-        <div class="project-card-body">
-          <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
-          <p>{{ project.summary }}</p>
-          {%- if project.tools %}
-          <ul class="tag-list" aria-label="Tools used">
-            {%- for tool in project.tools %}<li>{{ tool }}</li>{% endfor %}
-          </ul>
-          {%- endif %}
-          <p class="cta">
-            <a href="{{ project.url | relative_url }}" class="btn btn-secondary btn-small">Read more</a>
-            {%- if project.live_url %}
-            <a href="{{ project.live_url }}" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer">Live demo</a>
-            {%- endif %}
-          </p>
-        </div>
-      </article>
+      {% include project-card.html project=project %}
       {%- endfor %}
     </div>
   </div>
+
+<script>
+  // Show only the projects that use the chosen tool
+  (function () {
+    var chips = document.querySelectorAll('.filter-chip');
+    var cards = document.querySelectorAll('#projectGrid .project-card');
+    var status = document.getElementById('filterStatus');
+    if (!chips.length) return;
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var tool = chip.dataset.tool;
+        var shown = 0;
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        cards.forEach(function (card) {
+          var match = !tool || card.dataset.tools.split('|').indexOf(tool) !== -1;
+          card.hidden = !match;
+          if (match) shown++;
+        });
+        status.textContent = tool
+          ? shown + ' of ' + cards.length + ' projects use ' + tool + '.'
+          : '';
+      });
+    });
+  })();
+</script>

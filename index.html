@@ -15,5 +15,31 @@ description: Portfolio of Matthew Sims, data analyst working with R, Python and 
     <p class="cta">
       <a href="{{ '/project.html' | relative_url }}" class="btn btn-secondary">See my projects</a>
       <a href="{{ '/about.html' | relative_url }}" class="btn btn-outline">More about me</a>
+      <a href="{{ '/cv.html' | relative_url }}" class="btn btn-outline">View CV</a>
     </p>
   </div>
+
+  {%- assign featured = site.projects | sort: 'order' | first %}
+  {%- if featured %}
+  <section class="card" aria-labelledby="featuredHeading">
+    <h2 id="featuredHeading">Featured project</h2>
+    <div class="project-grid featured-grid">
+      {% include project-card.html project=featured %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- assign latest = site.posts | first %}
+  {%- if latest %}
+  <section class="card" aria-labelledby="latestHeading">
+    <h2 id="latestHeading">Latest note</h2>
+    <ul class="post-list">
+      <li>
+        <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%-d %b %Y" }}</time>
+        <a href="{{ latest.url | relative_url }}">{{ latest.title }}</a>
+        <p>{{ latest.excerpt | strip_html | truncatewords: 30 }}</p>
+      </li>
+    </ul>
+    <p class="cta"><a href="{{ '/notes.html' | relative_url }}" class="btn btn-outline btn-small">All notes</a></p>
+  </section>
+  {%- endif %}

@@ -1,0 +1,26 @@
+{%- comment -%}
+  One project card. include.project: a document from _projects/.
+  Used on the Projects page and the home page.
+{%- endcomment -%}
+{%- include project-image.html project=include.project %}
+{%- assign card_thumb = project_image %}
+<article class="project-card" data-tools="{{ include.project.tools | join: '|' }}">
+  <a href="{{ include.project.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img class="project-thumb" src="{{ card_thumb | relative_url }}" alt="" loading="lazy">
+  </a>
+  <div class="project-card-body">
+    <h3><a href="{{ include.project.url | relative_url }}">{{ include.project.title }}</a></h3>
+    <p>{{ include.project.summary }}</p>
+    {%- if include.project.tools %}
+    <ul class="tag-list" aria-label="Tools used">
+      {%- for tool in include.project.tools %}<li>{{ tool }}</li>{% endfor %}
+    </ul>
+    {%- endif %}
+    <p class="cta">
+      <a href="{{ include.project.url | relative_url }}" class="btn btn-secondary btn-small">Read more</a>
+      {%- if include.project.live_url %}
+      <a href="{{ include.project.live_url }}" class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer">Live demo</a>
+      {%- endif %}
+    </p>
+  </div>
+</article>

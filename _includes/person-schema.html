@@ -1,0 +1,26 @@
+{%- comment -%}
+  Profile data for search engines (schema.org Person), built from _data/cv.yml.
+  Added to pages with `person_schema: true` in their front matter.
+{%- endcomment -%}
+{%- assign cv = site.data.cv -%}
+{%- assign job = cv.experience | first -%}
+{%- assign skills = "" | split: "" -%}
+{%- for group in cv.skills %}{% assign skills = skills | concat: group.items %}{% endfor -%}
+{%- assign same_as = cv.links | map: "url" -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ cv.name | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "image": {{ '/photo.jpg' | absolute_url | jsonify }},
+  "description": {{ cv.summary | jsonify }},
+  {%- if job %}
+  "jobTitle": {{ job.role | jsonify }},
+  "worksFor": { "@type": "Organization", "name": {{ job.org | jsonify }} },
+  {%- endif %}
+  "alumniOf": [{% for ed in cv.education %}{ "@type": "CollegeOrUniversity", "name": {{ ed.org | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "knowsAbout": {{ skills | jsonify }},
+  "sameAs": {{ same_as | jsonify }}
+}
+</script>

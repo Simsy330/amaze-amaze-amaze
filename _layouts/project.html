@@ -59,3 +59,24 @@ layout: default
     </script>
     {%- endif %}
   </article>
+
+  {%- comment -%} Related projects: others sharing at least one tool, most shared first, up to 3 {%- endcomment -%}
+  {%- assign related = "" | split: "" -%}
+  {%- for n in (1..10) reversed %}
+    {%- for other in site.projects %}
+      {%- if other.url == page.url %}{% continue %}{% endif -%}
+      {%- assign shared = 0 -%}
+      {%- for tool in other.tools %}{% if page.tools contains tool %}{% assign shared = shared | plus: 1 %}{% endif %}{% endfor -%}
+      {%- if shared == n %}{% assign related = related | push: other %}{% endif -%}
+    {%- endfor %}
+  {%- endfor %}
+  {%- if related.size > 0 %}
+  <section class="card related-projects" aria-labelledby="relatedHeading">
+    <h2 id="relatedHeading">Related projects</h2>
+    <div class="project-grid">
+      {%- for project in related limit: 3 %}
+      {% include project-card.html project=project %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
