@@ -1,0 +1,36 @@
+---
+title: Privacy
+description: This website uses no cookies, analytics or tracking. Here's what little information is involved when you visit.
+---
+  <article class="card prose">
+    <h2>Privacy</h2>
+    <p>The short version: <strong>this site uses no cookies, no analytics and no tracking.</strong>
+       There's nothing to accept or decline.</p>
+
+    <h3>What's stored on your device</h3>
+    <ul>
+      <li>If you use the light/dark button, your choice is saved in your browser's local storage under
+          the name <code>theme</code>, so the site remembers it next time. It never leaves your device,
+          and you can clear it by clearing this site's data in your browser.</li>
+    </ul>
+
+    <h3>Hosting</h3>
+    <ul>
+      <li>The site is hosted by GitHub Pages. Like any web server, GitHub may record technical details
+          such as your IP address when your browser requests a page, for security and reliability.
+          See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+    </ul>
+
+    <h3>Other sites</h3>
+    <ul>
+      <li>The live dashboards on the project pages are hosted on shinyapps.io by Posit, and load only
+          when you click to open them. See <a href="https://posit.co/about/privacy-policy/">Posit's privacy policy</a>.</li>
+      <li>Links to LinkedIn, GitHub and X take you to those sites, which have their own privacy policies.</li>
+    </ul>
+
+    <h3>Contact</h3>
+    <p>If you have a question about privacy,
+       {% if site.data.cv.email %}<a href="mailto:{{ site.data.cv.email }}?subject=Privacy%20question">email me</a>{% else %}get in touch{% endif %}.</p>
+
+    <p class="calc-note">Last reviewed in {{ site.time | date: "%B %Y" }}.</p>
+  </article>

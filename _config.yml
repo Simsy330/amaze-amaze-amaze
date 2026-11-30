@@ -31,10 +31,24 @@ nav:
     url: /about.html
   - title: Projects
     url: /project.html
+  - title: Explore
+    url: /explore.html
   - title: CV
     url: /cv.html
   - title: Notes
     url: /notes.html
+    needs_posts: true
+
+# Footer links, in order
+footer_links:
+  - title: Uses
+    url: /uses.html
+  - title: Accessibility
+    url: /accessibility.html
+  - title: Privacy
+    url: /privacy.html
+  - title: RSS
+    url: /feed.xml
     needs_posts: true
 
 # Projects: one Markdown file per project in _projects/, each gets its own page

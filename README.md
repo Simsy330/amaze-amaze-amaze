@@ -7,7 +7,7 @@ https://simsy330.github.io/amaze-amaze-amaze/
 
 - `_layouts/default.html`: the shared page frame (head tags, header, menu, footer). Change these once here.
 - `_config.yml`: site title, header text, tagline, menu links and the site address.
-- `index.html`, `about.html`, `project.html`, `cv.html`, `404.html`: page content only. The block between the `---` lines at the top sets each page's title and description.
+- `index.html`, `about.html`, `project.html`, `cv.html`, `explore.html`, `uses.html`, `accessibility.html`, `privacy.html`, `404.html`: page content only. The block between the `---` lines at the top sets each page's title and description.
 - `_projects/`: one Markdown file per project. Each becomes a card on the Projects page and its own page. To add a project, copy an existing file and edit the details at the top. Each file follows a case-study outline (problem, approach, result) and can show optional headline numbers (`stats:`). Screenshots go in `assets/projects/`.
 - `_layouts/project.html`: the frame for individual project pages. Each project page lists related projects (sharing a tool) and has a reading progress bar and back-to-top button; the Projects page can be filtered by tool.
 - `_data/cv.yml`: your CV in one file: headline, roles, education, skills and volunteering. It feeds the CV page (`cv.html`, which prints as a clean PDF), the Skills and Career sections on the About page, and the profile data search engines read. Fill in the dates marked `TODO`; blank fields are simply left out.
@@ -19,6 +19,8 @@ https://simsy330.github.io/amaze-amaze-amaze/
 - `scripts/make_thumbnails.py`: makes 480/960/1280px WebP copies of the project screenshots, which pages load instead of the full PNGs (about a third of the size). The screenshot script runs it automatically.
 - `scripts/check_dashboards.py` and `.github/workflows/dashboard-health.yml`: every Monday, opens each live dashboard, clicks through every tab and looks for Shiny errors. If it finds any, it opens a GitHub issue labelled `dashboard-health` (or comments on the open one). Run it any time from Actions > **Dashboard health** > Run workflow.
 - `scripts/make_cv_pdf.py` and `.github/workflows/cv-pdf.yml`: rebuild `assets/cv.pdf` from the CV page whenever the CV changes on `dev`, and commit it back to `dev`. The CV page's **Download PDF** button links to it. To make it locally, run the preview, then `python scripts/make_cv_pdf.py --channel chrome`.
+- `explore.html`, `assets/js/explore.js` and `_data/cpi.json`: the interactive UK inflation chart and "worth today" calculator, drawn in plain JavaScript and SVG. ONS publishes new figures monthly; refresh the data with `python scripts/fetch_inflation.py` (no extra packages needed), then commit `_data/cpi.json`.
+- Footer links (Uses, Accessibility, Privacy) are set under `footer_links` in `_config.yml`.
 - Python scripts need `pip install playwright pillow`; shared helpers are in `scripts/dashboards.py`.
 - Printing any page gives a clean, light layout without the menu or buttons.
 - `favicon.svg`, `photo.jpg`: site icon and profile photo.

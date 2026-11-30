@@ -860,6 +860,276 @@ picture {
 }
 
 /* ========================================
+   EXPLORE (DATA SHOWCASE)
+   ======================================== */
+
+.explore-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 16px;
+}
+
+.explore-stats {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.chart {
+  margin: 8px 0 0;
+}
+
+.chart-frame {
+  position: relative;
+  width: 100%;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+  touch-action: pan-y;
+}
+
+.chart svg:focus-visible {
+  outline-offset: 6px;
+}
+
+.chart-grid {
+  stroke: var(--border-color);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.chart-baseline {
+  stroke: var(--text-secondary);
+  stroke-width: 1;
+  opacity: 0.6;
+  shape-rendering: crispEdges;
+}
+
+.chart-reference {
+  stroke: var(--text-secondary);
+  stroke-width: 1;
+  opacity: 0.8;
+  shape-rendering: crispEdges;
+}
+
+.chart-tick,
+.chart-note {
+  fill: var(--text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-note {
+  font-weight: 600;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--primary-light);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-area {
+  fill: var(--primary-light);
+  opacity: 0.1;
+}
+
+.chart-dot {
+  fill: var(--primary-light);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.chart-end-label {
+  fill: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chart-crossline {
+  stroke: var(--text-secondary);
+  stroke-width: 1;
+  opacity: 0.6;
+  shape-rendering: crispEdges;
+}
+
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+}
+
+.chart-tooltip[hidden] {
+  display: none;
+}
+
+.chart-tooltip strong {
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.chart-tooltip span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.chart figcaption {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+.chart-table {
+  margin-top: 16px;
+}
+
+.chart-table summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary-light);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.chart-table table {
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  min-width: 100%;
+}
+
+.chart-table caption {
+  text-align: left;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding-bottom: 6px;
+}
+
+.chart-table th,
+.chart-table td {
+  padding: 4px 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.chart-table th[scope="row"] {
+  text-align: left;
+}
+
+.calculator {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.calculator label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.calculator input,
+.calculator select {
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-primary);
+  min-width: 140px;
+}
+
+.calc-result {
+  font-size: 18px;
+}
+
+.calc-result strong {
+  color: var(--text-primary);
+  font-size: 22px;
+}
+
+.calc-note {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* ========================================
+   SIMPLE CONTENT PAGES (USES, ACCESSIBILITY, PRIVACY)
+   ======================================== */
+
+.prose h3 {
+  color: var(--text-primary);
+  margin: 28px 0 8px;
+  font-size: 19px;
+}
+
+.prose ul {
+  margin: 8px 0 0 20px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.prose p + p {
+  margin-top: 12px;
+}
+
+.uses-list li strong {
+  color: var(--text-primary);
+}
+
+footer nav,
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-bottom: 8px;
+  position: static;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.footer-links a {
+  color: white;
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.footer-links a:hover {
+  opacity: 1;
+}
+
+.footer-links a[aria-current="page"] {
+  color: white;
+  opacity: 1;
+  border-bottom: 1px solid white;
+}
+
+/* ========================================
    RESPONSIVE DESIGN
    ======================================== */
 
@@ -939,6 +1209,9 @@ picture {
   .screen-only,
   .tool-filter,
   .filter-status,
+  .explore-controls,
+  .calculator,
+  .footer-links,
   .related-projects,
   .reading-progress,
   .back-to-top,

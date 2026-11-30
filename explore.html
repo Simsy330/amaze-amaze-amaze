@@ -1,0 +1,85 @@
+---
+title: Explore UK inflation
+description: An interactive look at UK consumer price inflation since 1989, using official ONS data, with a calculator for what past prices are worth today.
+---
+{%- assign cpi = site.data.cpi -%}
+  <div class="card explore" id="explore" data-src="{{ '/assets/data/cpi.json' | relative_url }}">
+    <h2>UK inflation since 1989</h2>
+    <p>How fast prices have risen each month, measured by the Consumer Prices Index (CPI): the
+       percentage change in prices compared with the same month a year earlier. The Bank of England
+       aims to keep it at 2%.</p>
+
+    <div class="explore-controls" role="group" aria-label="Time range">
+      <span class="tool-filter-label">Show:</span>
+      <button type="button" class="filter-chip" data-years="5" aria-pressed="false">5 years</button>
+      <button type="button" class="filter-chip" data-years="10" aria-pressed="false">10 years</button>
+      <button type="button" class="filter-chip" data-years="20" aria-pressed="false">20 years</button>
+      <button type="button" class="filter-chip" data-years="0" aria-pressed="true">All</button>
+    </div>
+
+    <dl class="stat-strip explore-stats" aria-live="polite">
+      <div class="stat"><dt>Latest (<span id="statLatestMonth">…</span>)</dt><dd id="statLatest">…</dd></div>
+      <div class="stat"><dt>Highest in range (<span id="statPeakMonth">…</span>)</dt><dd id="statPeak">…</dd></div>
+      <div class="stat"><dt>Lowest in range (<span id="statLowMonth">…</span>)</dt><dd id="statLow">…</dd></div>
+      <div class="stat"><dt>Months above 2% target</dt><dd id="statAbove">…</dd></div>
+    </dl>
+
+    <figure class="chart">
+      <div class="chart-frame" id="chartFrame">
+        <svg id="chart" role="img" aria-labelledby="chartTitle chartDesc" tabindex="0">
+          <title id="chartTitle">UK CPI 12-month inflation rate</title>
+          <desc id="chartDesc">Line chart. Use the left and right arrow keys to move through the months.</desc>
+        </svg>
+        <div class="chart-tooltip" id="chartTooltip" hidden>
+          <strong id="tooltipValue"></strong>
+          <span id="tooltipLabel"></span>
+        </div>
+      </div>
+      <figcaption>
+        Source: {{ cpi.source }}. Published {{ cpi.released | date: "%-d %B %Y" }}; next update {{ cpi.next_release }}.
+        <a href="{{ cpi.source_url }}">ONS inflation data</a>, {{ cpi.licence }}.
+      </figcaption>
+    </figure>
+
+    <details class="chart-table">
+      <summary>Show the data as a table</summary>
+      <div class="table-scroll">
+        <table id="dataTable">
+          <caption>CPI 12-month rate (%) by month, for the years shown in the chart</caption>
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th>
+                <th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th><th scope="col">Jul</th>
+                <th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th>
+                <th scope="col">Dec</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>What's it worth today?</h2>
+    <p>Prices in a past year, expressed in today's money, using the CPI index.</p>
+    <form class="calculator" id="calculator" onsubmit="return false">
+      <label>Amount (£)
+        <input type="number" id="calcAmount" value="100" min="0" step="any" inputmode="decimal">
+      </label>
+      <label>in the year
+        <select id="calcYear"></select>
+      </label>
+    </form>
+    <p class="calc-result" id="calcResult" aria-live="polite"></p>
+    <p class="calc-note">Uses the CPI index's average for the chosen year and its latest monthly value
+       (<span id="calcLatestMonth"></span>). CPI index data starts in 1988.</p>
+  </div>
+
+  <div class="card">
+    <h2>How it's built</h2>
+    <p>A small Python script (<code>scripts/fetch_inflation.py</code>) downloads the two official ONS series
+       and saves a compact data file. The chart is drawn in plain JavaScript and SVG with no charting
+       library: it follows the site's light and dark themes, works with the keyboard, and always has
+       a table view of the same numbers.</p>
+  </div>
+
+<script src="{{ '/assets/js/explore.js' | relative_url }}" defer></script>

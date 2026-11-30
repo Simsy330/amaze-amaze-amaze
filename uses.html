@@ -1,0 +1,42 @@
+---
+title: Uses
+description: The languages, R packages and tools Matthew Sims uses for data analysis, dashboards and this website.
+---
+{%- comment -%}
+  Drafted from the tools named on the CV and in the projects. Please check and add:
+  - Your editor or IDE (RStudio? Positron? VS Code?) and database tools.
+  - R or Python packages you rely on day to day (e.g. dplyr, data.table, pandas).
+  - Anything about your workflow: version control, project structure, testing.
+  Remove any line that isn't accurate.
+{%- endcomment -%}
+  <article class="card prose">
+    <h2>Uses</h2>
+    <p>The tools I reach for, from day-to-day analysis to the dashboards in my
+       <a href="{{ '/project.html' | relative_url }}">projects</a> and this website itself.</p>
+
+    <h3>Languages</h3>
+    <ul class="uses-list">
+      <li><strong>R</strong>: most of my analysis, modelling and dashboards.</li>
+      <li><strong>Python</strong>: scripting, automation and data processing.</li>
+      <li><strong>SQL</strong>: querying, joining and validating large datasets at source.</li>
+    </ul>
+
+    <h3>Dashboards</h3>
+    <ul class="uses-list">
+      <li><strong>Shiny</strong>: interactive dashboards, from survey reporting to personal projects.</li>
+      <li><strong>bslib</strong>: modern Bootstrap 5 layouts, cards and value boxes for Shiny.</li>
+      <li><strong>plotly</strong>: interactive charts with hover, zoom and filtering.</li>
+      <li><strong>DT</strong>: searchable, sortable data tables.</li>
+      <li><strong>shinyapps.io</strong>: hosting for the live demos.</li>
+    </ul>
+
+    <h3>This website</h3>
+    <ul class="uses-list">
+      <li><strong>Jekyll</strong> and <strong>GitHub Pages</strong>: a static site built from simple text files.</li>
+      <li><strong>GitHub Actions</strong>: link, accessibility and performance checks on every change,
+          a weekly health check of the live dashboards, and an automatically built CV PDF.</li>
+      <li><strong>Python and Playwright</strong>: dashboard screenshots, link-preview images and the CV PDF.</li>
+      <li><strong>Plain JavaScript and SVG</strong>: the <a href="{{ '/explore.html' | relative_url }}">inflation chart</a>,
+          with no charting library.</li>
+    </ul>
+  </article>

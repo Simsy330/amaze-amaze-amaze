@@ -7,6 +7,7 @@
         "http://localhost/about.html",
         "http://localhost/project.html",
         "http://localhost/cv.html",
+        "http://localhost/explore.html",
         "http://localhost/projects/finance-analytics.html"
       ],
       "numberOfRuns": 1
